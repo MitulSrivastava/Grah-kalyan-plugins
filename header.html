@@ -1,0 +1,322 @@
+<header class="gk-header">
+
+  <div class="gk-header-inner">
+
+    <!-- LOGO -->
+    <a href="https://grahkalyan.com/" class="gk-header-logo">
+      <img src="https://grahkalyan.com/wp-content/uploads/2026/04/cropped-cropped-Logo-3-Grah-Kalyan.png">
+    </a>
+
+    <!-- NAV -->
+    <nav class="gk-header-nav">
+      <a href="https://grahkalyan.com/">Home</a>
+      <a href="https://grahkalyan.com/pooja/">Pooja</a>
+      <a href="https://grahkalyan.com/chadava/">Chadava</a>
+      <a href="https://grahkalyan.com/temples/">Temples</a>
+    </nav>
+
+    <!-- RIGHT -->
+    <div class="gk-header-right">
+
+      <a href="https://grahkalyan.com/my-account/" class="gk-login-btn gk-header-user">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+        </svg>
+      </a>
+
+      <button class="gk-header-menu-btn" onclick="gkOpenMenu()">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+<!-- 🔥 BULLETPROOF SPACER -->
+<div class="gk-header-spacer" style="display:none;"></div>
+
+<!-- OVERLAY -->
+<div class="gk-header-overlay" id="gkOverlay" onclick="gkCloseMenu()"></div>
+
+<!-- DRAWER -->
+<div class="gk-header-drawer" id="gkDrawer">
+
+  <div class="gk-drawer-header">
+    <img src="https://grahkalyan.com/wp-content/uploads/2026/04/cropped-cropped-Logo-3-Grah-Kalyan.png">
+    <button class="gk-header-close" onclick="gkCloseMenu()">✕</button>
+  </div>
+
+  <a href="https://grahkalyan.com/my-account/" class="gk-header-account">
+    <div class="gk-header-avatar">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+      </svg>
+    </div>
+    <span>My Account</span>
+  </a>
+
+  <div class="gk-header-menu">
+    <a href="/">Home</a>
+    <a href="/pooja">Pooja</a>
+    <a href="/chadava">Chadava</a>
+    <a href="/temples">Temples</a>
+  </div>
+
+</div>
+
+<style>
+
+/* DEFAULT (MOBILE NORMAL) */
+.gk-header {
+  position: relative;
+  background: #FFF9F0;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  z-index: 999;
+}
+
+/* DESKTOP FIXED */
+@media (min-width:1024px){
+  .gk-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background: rgba(255,249,240,0.96);
+    backdrop-filter: blur(8px);
+  }
+
+  /* 🔥 BULLETPROOF GAP FIX: Spacer div ensures content is pushed down */
+  .gk-header-spacer {
+    display: block !important;
+    height: 30px; /* Perfectly matches the header height (42px logo + 24px padding) */
+    width: 100%;
+  }
+}
+
+.gk-header-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.gk-header-logo img {
+  height: 42px;
+}
+
+/* NAV */
+.gk-header-nav {
+  display: flex;
+  gap: 28px;
+  margin-left: auto;
+}
+
+.gk-header-nav a {
+  text-decoration: none;
+  color: #8B1A1A;
+  font-weight: 600;
+  position: relative;
+  transition: 0.3s;
+}
+
+/* HOVER */
+.gk-header-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #F97316;
+  transition: 0.3s;
+}
+
+.gk-header-nav a:hover::after {
+  width: 100%;
+}
+
+.gk-header-nav a:hover,
+.gk-header-nav a.gk-active {
+  color: #F97316;
+}
+
+/* RIGHT */
+.gk-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: 20px;
+}
+
+.gk-header-user svg {
+  width: 20px;
+  fill: #8B1A1A;
+}
+
+/* MENU BTN */
+.gk-header-menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  border: none;
+  background: none;
+  padding: 8px;
+}
+
+.gk-header-menu-btn span {
+  width: 22px;
+  height: 2px;
+  background: #8B1A1A;
+}
+
+/* DRAWER */
+.gk-header-drawer {
+  position: fixed;
+  left: -100%;
+  top: 0;
+  width: 85%;
+  max-width: 320px;
+  height: 100%;
+  background: #FFF9F0;
+  padding: 18px;
+  transition: .3s;
+  z-index: 1001;
+}
+
+.gk-header-drawer.active {
+  left: 0;
+}
+
+.gk-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gk-drawer-header img {
+  height: 36px;
+}
+
+.gk-header-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(139,26,26,0.08);
+  border: none;
+}
+
+/* OVERLAY */
+.gk-header-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+
+.gk-header-overlay.active {
+  display: block;
+}
+
+/* ACCOUNT */
+.gk-header-account {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(139,26,26,0.08);
+  margin-top: 15px;
+  text-decoration: none;
+  color: #8B1A1A;
+}
+
+.gk-header-avatar {
+  width: 34px;
+  height: 34px;
+  background: #8B1A1A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gk-header-avatar svg {
+  width: 16px;
+  fill: #fff;
+}
+
+/* MENU */
+.gk-header-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.gk-header-menu a {
+  padding: 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #2A1B1B;
+}
+
+.gk-header-menu a:hover {
+  background: rgba(249,115,22,0.1);
+  color: #F97316;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .gk-header-inner {
+    padding: 10px 16px;
+    justify-content: space-between;
+  }
+
+  .gk-header-logo img {
+    height: 38px;
+  }
+
+  .gk-header-nav, 
+  .gk-header-user { 
+    display: none; 
+  }
+
+  .gk-header-menu-btn { 
+    display: flex; 
+    padding: 6px;
+    margin-left: auto;
+  }
+}
+
+</style>
+
+<script>
+
+function gkOpenMenu(){
+  document.getElementById("gkDrawer").classList.add("active");
+  document.getElementById("gkOverlay").classList.add("active");
+}
+
+function gkCloseMenu(){
+  document.getElementById("gkDrawer").classList.remove("active");
+  document.getElementById("gkOverlay").classList.remove("active");
+}
+
+/* ACTIVE LINK */
+document.addEventListener("DOMContentLoaded", function () {
+  const currentUrl = window.location.pathname;
+
+  document.querySelectorAll(".gk-header-nav a, .gk-header-menu a").forEach(link => {
+    const linkPath = new URL(link.href).pathname;
+
+    if (currentUrl === linkPath || (currentUrl.startsWith(linkPath) && linkPath !== "/")) {
+      link.classList.add("gk-active");
+    }
+  });
+});
+
+</script>

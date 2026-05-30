@@ -1,0 +1,146 @@
+/* ===== GK Premium FAQ — Clean, colorless, VAMA-style ===== */
+
+.gk-faq-section,
+.gk-faq-section * {
+    box-sizing: border-box;
+}
+
+.gk-faq-section {
+    max-width: 100%;
+    margin: 24px 0;
+    padding: 0;
+    background: none !important;
+}
+
+/* ---- Title ---- */
+.gk-faq-title {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #6B1313 !important;
+    background: none !important;
+    margin: 0 0 12px 0 !important;
+    padding: 0 !important;
+    line-height: 1.4 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    border: none !important;
+}
+
+/* ---- List ---- */
+.gk-faq-list {
+    border-top: 1px solid #ddd;
+    background: none !important;
+}
+
+/* ---- Row ---- */
+.gk-faq-row {
+    border-bottom: 1px solid #ddd;
+    background: none !important;
+}
+
+.gk-faq-row.is-open {
+    background: none !important;
+}
+
+/* ---- Question button ---- */
+.gk-faq-q {
+    width: 100%;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px;
+    padding: 16px 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    cursor: pointer;
+    text-align: left !important;
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.gk-faq-q span {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #222 !important;
+    line-height: 1.5 !important;
+    background: none !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+.gk-faq-q:hover span {
+    color: #000 !important;
+}
+
+/* ---- Chevron ---- */
+.gk-faq-chevron {
+    flex-shrink: 0;
+    width: 14px !important;
+    height: 14px !important;
+    color: #999 !important;
+    transition: transform 0.25s ease;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.gk-faq-row.is-open .gk-faq-chevron {
+    transform: rotate(180deg);
+    color: #666 !important;
+}
+
+/* ---- Answer ---- */
+.gk-faq-a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s ease;
+    background: none !important;
+}
+
+.gk-faq-row.is-open .gk-faq-a {
+    grid-template-rows: 1fr;
+}
+
+.gk-faq-a-inner {
+    overflow: hidden;
+    background: none !important;
+}
+
+.gk-faq-a-inner p {
+    margin: 0 !important;
+    padding: 0 0 16px 0 !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #555 !important;
+    line-height: 1.7 !important;
+    background: none !important;
+    text-transform: none !important;
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 767px) {
+    .gk-faq-section {
+        margin: 16px 0;
+    }
+
+    .gk-faq-title {
+        font-size: 18px !important;
+    }
+
+    .gk-faq-q {
+        padding: 14px 0 !important;
+    }
+
+    .gk-faq-q span {
+        font-size: 14px !important;
+    }
+
+    .gk-faq-a-inner p {
+        font-size: 13px !important;
+        padding-bottom: 14px !important;
+    }
+}

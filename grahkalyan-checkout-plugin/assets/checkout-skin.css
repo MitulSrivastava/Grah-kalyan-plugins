@@ -1,0 +1,664 @@
+/* =============================================================
+   Grah Kalyan — Checkout Skin v1.0.0 (Vaikuntha-style mini checkout)
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --gkc-maroon:    #6B1313;
+    --gkc-maroon-dk: #4e0e0e;
+    --gkc-maroon-lt: #8a1a1a;
+    --gkc-gold:      #F4A623;
+    --gkc-orange:    #F97316;
+    --gkc-cream:     #FFF9F0;
+    --gkc-cream-dk:  #FBEFD7;
+    --gkc-text:      #2A1B1B;
+    --gkc-muted:     #7A6457;
+    --gkc-border:    rgba(107,19,19,0.12);
+    --gkc-card-bg:   #ffffff;
+    --gkc-r:         12px;
+    --gkc-rL:        20px;
+    --gkc-shadow:    0 4px 10px rgba(0,0,0,0.05);
+    --gkc-head:      'Playfair Display', Georgia, serif;
+    --gkc-body:      'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ── Page reset ─────────────────────────────────────────────── */
+body.gk-co-skin-active {
+    background: var(--gkc-cream) !important;
+    font-family: var(--gkc-body);
+    color: var(--gkc-text);
+}
+body.gk-co-skin-active #primary,
+body.gk-co-skin-active .ast-container,
+body.gk-co-skin-active .entry-content,
+body.gk-co-skin-active .site-content {
+    background: var(--gkc-cream) !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Hide noise above checkout (breadcrumbs, page title etc.) */
+body.gk-co-skin-active .entry-header,
+body.gk-co-skin-active .ast-archive-description,
+body.gk-co-skin-active .woocommerce-breadcrumb,
+body.gk-co-skin-active .page-title,
+body.gk-co-skin-active h1.entry-title {
+    display: none !important;
+}
+
+/* Remove WC's default checkout review-order info messages we don't need */
+body.gk-co-skin-active .woocommerce-info,
+body.gk-co-skin-active .woocommerce-form-coupon-toggle,
+body.gk-co-skin-active .checkout_coupon,
+body.gk-co-skin-active .woocommerce-form-login-toggle {
+    display: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   1. SHELL — single-column container with bottom space for sticky CTA
+══════════════════════════════════════════════════════════════ */
+.gk-co-shell {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 18px 16px 130px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+}
+
+/* Top bar: Back | Help */
+.gk-co-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+.gk-co-back, .gk-co-help {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: 1.5px solid var(--gkc-border);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-family: var(--gkc-body);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gkc-maroon);
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+.gk-co-back:hover, .gk-co-help:hover {
+    background: rgba(107,19,19,0.05);
+    border-color: var(--gkc-maroon);
+}
+.gk-co-back svg, .gk-co-help svg {
+    width: 14px; height: 14px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   2. PRODUCT CHIP — top card showing what you're booking
+══════════════════════════════════════════════════════════════ */
+.gk-co-chips {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.gk-co-product-chip {
+    background: linear-gradient(135deg, #FFF4E5 0%, #FFEACC 100%);
+    border: 1.5px solid rgba(244,166,35,0.35);
+    border-radius: var(--gkc-rL);
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 4px 14px rgba(107,19,19,0.06);
+}
+.gk-co-product-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.gk-co-product-name {
+    font-family: var(--gkc-body);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--gkc-text);
+    line-height: 1.35;
+    margin: 0 0 8px;
+}
+.gk-co-product-tag {
+    display: inline-block;
+    background: rgba(249,115,22,0.15);
+    color: var(--gkc-orange);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+.gk-co-product-meta {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    color: var(--gkc-muted);
+    margin-top: 2px;
+}
+.gk-co-product-price {
+    flex: 0 0 auto;
+    font-family: var(--gkc-body);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--gkc-maroon);
+    white-space: nowrap;
+    line-height: 1;
+    padding-top: 2px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3. SECTION CARDS — one per field/group
+══════════════════════════════════════════════════════════════ */
+.gk-co-section {
+    position: relative;
+    background: var(--gkc-card-bg);
+    border: 1px solid var(--gkc-border);
+    border-top: 2px solid var(--gkc-gold);
+    border-radius: var(--gkc-rL);
+    padding: 16px 18px;
+    box-shadow: var(--gkc-shadow);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.gk-co-section:focus-within {
+    border-color: rgba(107,19,19,0.35);
+    box-shadow: 0 4px 14px rgba(107,19,19,0.08);
+}
+.gk-co-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--gkc-body);
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--gkc-text);
+    margin: 0 0 4px;
+    line-height: 1.3;
+}
+.gk-co-section-title .gk-co-icon {
+    width: 18px; height: 18px;
+    color: var(--gkc-maroon);
+    flex: 0 0 auto;
+}
+.gk-co-section-help {
+    font-size: 12.5px;
+    color: var(--gkc-muted);
+    margin: 0 0 10px;
+    line-height: 1.5;
+}
+.gk-co-section .gk-co-section-help:last-child {
+    margin-bottom: 0;
+}
+
+/* ── Hide WC's default labels/asterisks inside our cards ─── */
+.gk-co-section label.checkout-label,
+.gk-co-section .form-row > label,
+.gk-co-section .form-row > label .optional,
+.gk-co-section .form-row > label .required {
+    display: none !important;
+}
+
+/* ── Form rows inside cards — strip WC's default spacing ── */
+.gk-co-section .form-row,
+.gk-co-section p.form-row {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* ── Inputs ───────────────────────────────────────────────── */
+.gk-co-section input[type="text"],
+.gk-co-section input[type="email"],
+.gk-co-section input[type="tel"],
+.gk-co-section input[type="number"],
+.gk-co-section input[type="password"],
+.gk-co-section textarea,
+.gk-co-section select,
+.gk-co-section .input-text,
+.gk-co-section .select2-selection {
+    width: 100% !important;
+    height: 46px !important;
+    padding: 0 14px !important;
+    background: #fff !important;
+    border: 1.5px solid var(--gkc-border) !important;
+    border-radius: 10px !important;
+    font-family: var(--gkc-body) !important;
+    font-size: 14.5px !important;
+    color: var(--gkc-text) !important;
+    box-shadow: none !important;
+    outline: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.gk-co-section textarea {
+    height: 84px !important;
+    padding: 12px 14px !important;
+    resize: vertical;
+    line-height: 1.5;
+}
+.gk-co-section input:focus,
+.gk-co-section textarea:focus,
+.gk-co-section select:focus {
+    border-color: var(--gkc-maroon) !important;
+    box-shadow: 0 0 0 3px rgba(107,19,19,0.08) !important;
+}
+.gk-co-section input::placeholder,
+.gk-co-section textarea::placeholder {
+    color: rgba(107,19,19,0.35) !important;
+}
+
+/* Phone input with +91 prefix */
+.gk-co-phone-wrap {
+    display: flex;
+    align-items: stretch;
+    border: 1.5px solid var(--gkc-border);
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+    height: 46px;
+}
+.gk-co-phone-wrap:focus-within {
+    border-color: var(--gkc-maroon);
+    box-shadow: 0 0 0 3px rgba(107,19,19,0.08);
+}
+.gk-co-phone-wrap .gk-co-cc {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    background: rgba(107,19,19,0.05);
+    border-right: 1.5px solid var(--gkc-border);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gkc-maroon);
+}
+.gk-co-phone-wrap input {
+    border: none !important;
+    border-radius: 0 !important;
+    height: 100% !important;
+    background: transparent !important;
+}
+.gk-co-phone-wrap input:focus {
+    box-shadow: none !important;
+}
+
+/* Select2 (rashi/state dropdowns) */
+.gk-co-section .select2-container,
+.gk-co-section .select2-container--default .select2-selection--single {
+    width: 100% !important;
+    height: 46px !important;
+    border-radius: 10px !important;
+}
+.gk-co-section .select2-selection__rendered {
+    line-height: 44px !important;
+    padding-left: 14px !important;
+    color: var(--gkc-text) !important;
+}
+.gk-co-section .select2-selection__arrow {
+    height: 44px !important;
+}
+
+/* ── Toggle switch (Prasad Box) ─────────────────────────── */
+.gk-co-toggle-section {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px;
+}
+.gk-co-toggle-section .gk-co-toggle-info {
+    flex: 1 1 auto;
+}
+.gk-co-toggle-section .gk-co-toggle {
+    flex: 0 0 auto;
+}
+
+/* Style any toggle switch / checkbox that's the section's only control */
+.gk-co-section input[type="checkbox"]:not(.gk-co-tc) {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 44px; height: 26px;
+    background: rgba(107,19,19,0.15);
+    border-radius: 999px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+    border: none !important;
+    margin: 0 !important;
+}
+.gk-co-section input[type="checkbox"]:not(.gk-co-tc)::before {
+    content: '';
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 20px; height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.gk-co-section input[type="checkbox"]:not(.gk-co-tc):checked {
+    background: var(--gkc-orange);
+}
+.gk-co-section input[type="checkbox"]:not(.gk-co-tc):checked::before {
+    transform: translateX(18px);
+}
+
+/* "I don't know my gotra" inline checkbox */
+.gk-co-section .gk-co-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--gkc-muted);
+    cursor: pointer;
+}
+.gk-co-section .gk-co-checkbox-row input[type="checkbox"] {
+    width: 16px !important; height: 16px !important;
+    border: 1.5px solid var(--gkc-orange) !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+.gk-co-section .gk-co-checkbox-row input[type="checkbox"]::before {
+    display: none !important;
+}
+.gk-co-section .gk-co-checkbox-row input[type="checkbox"]:checked {
+    background: var(--gkc-orange) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3.5  QUANTITY CONTROL inside product chip
+══════════════════════════════════════════════════════════════ */
+.gk-co-qty {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 10px;
+    border: 1.5px solid var(--gkc-maroon);
+    border-radius: 999px;
+    overflow: hidden;
+    background: #fff;
+    height: 34px;
+    user-select: none;
+    transition: opacity 0.15s, transform 0.15s;
+    padding-right: 12px;
+}
+.gk-co-qty.is-loading { opacity: 0.5; pointer-events: none; }
+.gk-co-qty-btn {
+    width: 34px; height: 100%;
+    background: var(--gkc-maroon);
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, transform 0.1s;
+    padding: 0;
+    line-height: 1;
+}
+.gk-co-qty-btn:hover  { background: var(--gkc-maroon-dk, #4e0e0e); }
+.gk-co-qty-btn:active { transform: scale(0.94); }
+.gk-co-qty-num {
+    min-width: 28px;
+    padding-left: 12px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--gkc-maroon);
+    font-size: 14.5px;
+    font-family: var(--gkc-body);
+}
+/* Hint that minus-at-1 will remove the item */
+.gk-co-qty[data-gk-qty-index] .gk-co-qty-num { transition: color 0.15s; }
+.gk-co-product-chip.is-removing {
+    opacity: 0.5;
+    transform: scale(0.98);
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3.6  PRASAD BOX — when user's #gk-prasad-wrap is moved into our shell
+══════════════════════════════════════════════════════════════ */
+.gk-co-prasad-section {
+    padding: 0 !important;
+    overflow: visible;
+}
+.gk-co-prasad-section > #gk-prasad-wrap {
+    /* Override the inline styles from the user's PHP snippet */
+    background: transparent !important;
+    border: none !important;
+    padding: 16px 18px !important;
+    margin: 0 !important;
+    border-radius: var(--gkc-rL) !important;
+}
+.gk-co-prasad-section #gk-prasad-wrap strong {
+    font-family: var(--gkc-body) !important;
+    font-size: 14.5px !important;
+    color: var(--gkc-text) !important;
+    font-weight: 700 !important;
+}
+.gk-co-prasad-section #gk-prasad-wrap p {
+    color: var(--gkc-muted) !important;
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+    margin-top: 8px !important;
+}
+/* Recolor the price chip badge */
+.gk-co-prasad-section #gk-prasad-wrap strong + span {
+    background: rgba(244,166,35,0.18) !important;
+    color: var(--gkc-orange) !important;
+    font-weight: 600 !important;
+}
+/* Toggle styling override */
+.gk-co-prasad-section #gk-toggle-track {
+    width: 44px !important;
+    height: 26px !important;
+    border-radius: 999px !important;
+    flex: 0 0 auto;
+}
+.gk-co-prasad-section #gk-toggle-knob {
+    width: 20px !important;
+    height: 20px !important;
+    top: 3px !important;
+}
+.gk-co-prasad-section #gk-toggle-track[style*="rgb(255, 106, 0)"],
+.gk-co-prasad-section #gk-toggle-track[style*="#ff6a00"] {
+    background: var(--gkc-orange) !important;
+}
+
+/* Address fields — restyle to match our inputs */
+.gk-co-prasad-section #gk-prasad-address {
+    margin-top: 14px !important;
+    padding-top: 14px !important;
+    border-top: 1px dashed var(--gkc-border);
+}
+.gk-co-prasad-section #gk-prasad-address input,
+.gk-co-prasad-section #gk-prasad-address select {
+    width: 100% !important;
+    height: 46px !important;
+    padding: 0 14px !important;
+    background: #fff !important;
+    border: 1.5px solid var(--gkc-border) !important;
+    border-radius: 10px !important;
+    font-family: var(--gkc-body) !important;
+    font-size: 14.5px !important;
+    color: var(--gkc-text) !important;
+    margin: 0 0 10px !important;
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.gk-co-prasad-section #gk-prasad-address input:focus,
+.gk-co-prasad-section #gk-prasad-address select:focus {
+    border-color: var(--gkc-maroon) !important;
+    box-shadow: 0 0 0 3px rgba(107,19,19,0.08) !important;
+}
+.gk-co-prasad-section #gk-prasad-address input::placeholder {
+    color: rgba(107,19,19,0.35) !important;
+}
+.gk-co-prasad-section #gk-prasad-address > div {
+    gap: 10px !important;
+    margin: 0 0 10px !important;
+}
+.gk-co-prasad-section #gk-prasad-address > div input,
+.gk-co-prasad-section #gk-prasad-address > div select {
+    margin: 0 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. ORDER REVIEW — keep functional but visually hide
+   (auto payment-method + T&C are still submitted)
+══════════════════════════════════════════════════════════════ */
+body.gk-co-skin-active #order_review_heading,
+body.gk-co-skin-active #order_review {
+    /* Hide off-screen but keep in DOM so WC submit works */
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    pointer-events: none;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   5. STICKY CTA — bottom "Proceed to Payment • ₹X"
+══════════════════════════════════════════════════════════════ */
+.gk-co-sticky {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 9999;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(255,249,240,0) 0%, var(--gkc-cream) 30%);
+    pointer-events: none;
+}
+.gk-co-sticky-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    pointer-events: auto;
+}
+.gk-co-cta {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px;
+    width: 100% !important;
+    height: 56px !important;
+    padding: 0 24px !important;
+    background: linear-gradient(135deg, var(--gkc-orange) 0%, var(--gkc-gold) 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 14px !important;
+    font-family: var(--gkc-body) !important;
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+    cursor: pointer !important;
+    box-shadow: 0 8px 24px rgba(249,115,22,0.32) !important;
+    transition: transform 0.15s, box-shadow 0.15s !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+}
+.gk-co-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(249,115,22,0.42) !important;
+}
+.gk-co-cta:active {
+    transform: translateY(0);
+}
+.gk-co-cta:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+.gk-co-cta .gk-co-cta-price {
+    display: inline-flex;
+    align-items: center;
+}
+.gk-co-cta .gk-co-cta-price::before {
+    content: '•';
+    margin: 0 8px;
+    opacity: 0.7;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   6. ERRORS / NOTICES
+══════════════════════════════════════════════════════════════ */
+body.gk-co-skin-active .woocommerce-error,
+body.gk-co-skin-active ul.woocommerce-error {
+    list-style: none !important;
+    padding: 14px 16px !important;
+    margin: 0 0 12px !important;
+    background: #FFF0F0 !important;
+    border: 1.5px solid #e74c3c !important;
+    border-left: 4px solid #e74c3c !important;
+    border-radius: 10px !important;
+    color: #c0392b !important;
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+}
+body.gk-co-skin-active .woocommerce-error li {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+body.gk-co-skin-active .woocommerce-message {
+    background: #f0fff0 !important;
+    border: 1.5px solid #27ae60 !important;
+    border-left: 4px solid #27ae60 !important;
+    color: #1a7a1a !important;
+}
+
+/* Inline field errors */
+.gk-co-section .woocommerce-invalid input,
+.gk-co-section .woocommerce-invalid textarea,
+.gk-co-section .woocommerce-invalid select {
+    border-color: #e74c3c !important;
+}
+
+/* Loading state */
+body.gk-co-skin-active .blockUI.blockOverlay {
+    background: rgba(255,249,240,0.6) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   7. RESPONSIVE
+══════════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+    .gk-co-shell { padding: 12px 12px 130px; gap: 10px; }
+    .gk-co-product-chip { padding: 14px; }
+    .gk-co-product-name { font-size: 14px; }
+    .gk-co-product-price { font-size: 19px; }
+    .gk-co-section { padding: 14px; }
+    .gk-co-section-title { font-size: 13.5px; }
+    .gk-co-section-help { font-size: 12px; }
+    .gk-co-cta { height: 54px; font-size: 14.5px; }
+}
+
+/* Hide page footer to keep focus on checkout */
+body.gk-co-skin-active footer.site-footer,
+body.gk-co-skin-active .ast-footer-overlay,
+body.gk-co-skin-active #colophon {
+    display: none !important;
+}

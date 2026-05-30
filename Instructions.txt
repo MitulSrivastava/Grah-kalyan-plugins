@@ -1,0 +1,16 @@
+Thank You for Downloading From Webcrowd.co.in
+
+Steps to Integrate in Wordpress
+1.Download File (astra child theme) and extract
+2.Copy all the content inside zip
+3.Now Install astra theme in your wordpress
+4.In same directory "themes" create child theme astra-child
+5.Then paste all the contents inside this folder
+6.Now open link yoursite.com/my-account
+
+Recommended Plugins
+1.Woocommerce
+
+If you need any kind of help just contact us
+
+Visit webcrowd.co.in for more free downloads

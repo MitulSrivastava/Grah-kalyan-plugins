@@ -1,0 +1,1100 @@
+/* ══════════════════════════════════════════════════════════════
+   Grah Kalyan — Auth Page Skin v4
+   Split-card brand design with LOGIN/REGISTER pill tabs.
+   Form internals are NEVER restyled by JS — only by this CSS.
+══════════════════════════════════════════════════════════════ */
+
+/* ── Brand tokens ── */
+.gk-auth-v4 {
+    --gk-maroon: #6B1313;
+    --gk-maroon-lt: #8a1a1a;
+    --gk-maroon-dk: #3d0808;
+    --gk-cream: #FFF9F0;
+    --gk-cream-2: #FFF3E0;
+    --gk-gold: #F4A623;
+    --gk-gold-soft: #FFF6E5;
+    --gk-text: #2A1B1B;
+    --gk-text-muted: #6B5B57;
+    --gk-border: rgba(107, 19, 19, 0.15);
+    --gk-shadow: 0 24px 64px rgba(107, 19, 19, 0.16);
+    --gk-display: 'Playfair Display', Georgia, serif;
+    --gk-body: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ── Hide theme chrome ── */
+html:has(body.gk-auth-v4),
+body.gk-auth-v4 {
+    background: var(--gk-cream) !important;
+}
+body.gk-auth-v4 {
+    font-family: var(--gk-body) !important;
+}
+body.gk-auth-v4 .site-header,
+body.gk-auth-v4 #masthead,
+body.gk-auth-v4 .ast-site-header-wrap,
+body.gk-auth-v4 .main-header-bar,
+body.gk-auth-v4 .ast-mobile-header-wrap,
+body.gk-auth-v4 .ast-desktop-header,
+body.gk-auth-v4 .site-footer,
+body.gk-auth-v4 #colophon,
+body.gk-auth-v4 .ast-above-header-wrap,
+body.gk-auth-v4 .ast-below-header-wrap,
+body.gk-auth-v4 .ast-breadcrumbs-wrapper,
+body.gk-auth-v4 .woocommerce-breadcrumb,
+body.gk-auth-v4 .entry-header,
+body.gk-auth-v4 .page-title,
+body.gk-auth-v4 .entry-title,
+body.gk-auth-v4 #secondary,
+body.gk-auth-v4 .widget-area,
+body.gk-auth-v4 .site-info {
+    display: none !important;
+}
+body.gk-auth-v4 #page,
+body.gk-auth-v4 #content,
+body.gk-auth-v4 #primary,
+body.gk-auth-v4 .ast-container,
+body.gk-auth-v4 .entry-content,
+body.gk-auth-v4 .site-content,
+body.gk-auth-v4 main {
+    background: var(--gk-cream) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SHELL — full-bleed cream canvas with decorative blobs
+══════════════════════════════════════════════════════════════ */
+.gk-sk-shell {
+    position: relative;
+    z-index: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gk-cream);
+    font-family: var(--gk-body);
+    padding: 32px 16px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+.gk-sk-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 0;
+}
+.gk-sk-blob-1 {
+    width: 380px; height: 380px;
+    top: -120px; left: -120px;
+    background: radial-gradient(circle, rgba(244,166,35,0.5) 0%, transparent 70%);
+}
+.gk-sk-blob-2 {
+    width: 420px; height: 420px;
+    bottom: -140px; right: -140px;
+    background: radial-gradient(circle, rgba(107,19,19,0.25) 0%, transparent 70%);
+}
+
+/* CARD */
+.gk-sk-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    max-width: 980px;
+    min-height: 580px;
+    background: var(--gk-cream);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--gk-shadow);
+    border: 1px solid rgba(107, 19, 19, 0.06);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BRAND PANEL (left)
+══════════════════════════════════════════════════════════════ */
+.gk-sk-brand {
+    flex: 0 0 320px;
+    background: linear-gradient(155deg, var(--gk-maroon) 0%, var(--gk-maroon-dk) 65%, #1a0404 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 48px 28px 36px;
+    color: #fff;
+}
+.gk-sk-brand-glow {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+        radial-gradient(ellipse at 30% 15%, rgba(244,166,35,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 85%, rgba(249,115,22,0.10) 0%, transparent 55%);
+}
+.gk-sk-brand::before {
+    content: '';
+    position: absolute; inset: -60px;
+    border-radius: 50%;
+    border: 1px dashed rgba(244, 166, 35, 0.14);
+    pointer-events: none;
+    animation: gkSpin 55s linear infinite;
+}
+.gk-sk-brand::after {
+    content: '';
+    position: absolute; inset: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 166, 35, 0.07);
+    pointer-events: none;
+    animation: gkSpin 38s linear infinite reverse;
+}
+@keyframes gkSpin { to { transform: rotate(360deg); } }
+
+/* Logo — clean, no halo */
+.gk-sk-diya {
+    position: relative;
+    z-index: 1;
+    width: 96px;
+    height: 96px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0 18px;
+}
+.gk-sk-logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 4px 18px rgba(244, 166, 35, 0.25));
+}
+.gk-sk-om {
+    font-family: var(--gk-display);
+    font-size: 42px;
+    color: var(--gk-gold);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.gk-sk-brand-body {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 0 18px;
+}
+.gk-sk-brand-name {
+    font-family: var(--gk-display) !important;
+    font-size: 30px !important;
+    font-weight: 700 !important;
+    color: var(--gk-gold) !important;
+    margin: 0 !important;
+    letter-spacing: 0.3px !important;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.18) !important;
+    line-height: 1.15 !important;
+}
+.gk-sk-brand-tag {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0;
+}
+.gk-sk-feats {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+.gk-sk-feats li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+}
+.gk-sk-feats .gk-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gk-gold);
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(244, 166, 35, 0.6);
+}
+.gk-sk-foot {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    color: rgba(244, 166, 35, 0.7);
+    margin: 0;
+    letter-spacing: 0.4px;
+    text-align: center;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RIGHT PANEL — heading + tabs + panes
+══════════════════════════════════════════════════════════════ */
+.gk-sk-right {
+    flex: 1 1 auto;
+    padding: 44px 44px 40px;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    min-width: 0;
+}
+/* Back to Home button — pill at top of right panel */
+.gk-sk-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 8px 16px 8px 12px;
+    margin: 0 0 18px;
+    background: #ffffff;
+    border: 1px solid var(--gk-border);
+    border-radius: 50px;
+    color: var(--gk-maroon) !important;
+    font-family: var(--gk-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-decoration: none !important;
+    box-shadow: 0 2px 6px rgba(107, 19, 19, 0.04);
+    transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.gk-sk-back:hover {
+    background: var(--gk-maroon);
+    border-color: var(--gk-maroon);
+    color: #ffffff !important;
+    transform: translateX(-2px);
+}
+.gk-sk-back:hover svg { fill: #ffffff; }
+.gk-sk-back svg {
+    flex-shrink: 0;
+    fill: var(--gk-maroon);
+    transition: fill 0.18s;
+}
+
+.gk-sk-notices {
+    margin: 0 0 14px;
+}
+.gk-sk-notices:empty { display: none; }
+.gk-sk-heading {
+    font-family: var(--gk-display) !important;
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    color: var(--gk-maroon) !important;
+    margin: 0 0 6px !important;
+    line-height: 1.1 !important;
+}
+.gk-sk-subheading {
+    font-size: 14px !important;
+    color: var(--gk-text-muted) !important;
+    margin: 0 0 20px !important;
+    line-height: 1.55 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PILL TABS — LOGIN | REGISTER
+══════════════════════════════════════════════════════════════ */
+.gk-sk-pill-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    background: #ffffff;
+    border-radius: 50px;
+    padding: 4px;
+    height: 46px;
+    margin: 0 0 22px;
+    border: 1px solid var(--gk-border);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(107, 19, 19, 0.05);
+}
+.gk-sk-slider {
+    position: absolute;
+    top: 4px; left: 4px;
+    height: calc(100% - 8px);
+    background: linear-gradient(135deg, var(--gk-maroon) 0%, var(--gk-maroon-lt) 100%);
+    border-radius: 50px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 3px 10px rgba(107, 19, 19, 0.25);
+    z-index: 0;
+}
+.gk-sk-tab {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    border: none;
+    padding: 0 24px;
+    height: 100%;
+    font-family: var(--gk-body);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gk-maroon);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    outline: none;
+    border-radius: 50px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.2s;
+}
+.gk-sk-tab.gk-active { color: #fff; }
+.gk-sk-tab:focus-visible { outline: 2px solid var(--gk-gold); outline-offset: 2px; }
+
+/* PANES */
+.gk-sk-pane {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.gk-sk-pane.gk-hidden { display: none !important; }
+.gk-sk-pane > h2 { display: none !important; } /* hide native "Login"/"Register" h2 — we have tabs */
+
+/* ── OTP <-> Email mode toggle inside the LOGIN pane ──
+ * Default state: OTP flow visible, email-password form hidden.
+ * .gk-show-email class flips it: email form visible, OTP UI hidden. */
+#gk-pane-login .woocommerce-form-login { display: none !important; }
+#gk-pane-login.gk-show-email .woocommerce-form-login { display: block !important; }
+
+/* In email mode, hide the OTP flow UI (phone/OTP/resend/timer) */
+#gk-pane-login.gk-show-email .xoo-ml-phinput-cont,
+#gk-pane-login.gk-show-email .xoo-ml-inline-otp-cont,
+#gk-pane-login.gk-show-email .xoo-ml-otp-resend,
+#gk-pane-login.gk-show-email .xoo-ml-otp-resend-link,
+#gk-pane-login.gk-show-email .xoo-ml-otp-resend-timer,
+#gk-pane-login.gk-show-email .xoo-ml-notice,
+#gk-pane-login.gk-show-email .xoo-ml-loginform,
+#gk-pane-login.gk-show-email .xoo-ml-low-back {
+    display: none !important;
+}
+/* In email mode, show the "Login with OTP" back-toggle */
+#gk-pane-login.gk-show-email .xoo-ml-low-otp {
+    display: block !important;
+}
+/* In OTP (default) mode, hide the "Login with OTP" back-toggle */
+#gk-pane-login:not(.gk-show-email) .xoo-ml-low-otp {
+    display: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Form base inside panes
+══════════════════════════════════════════════════════════════ */
+.gk-sk-pane form,
+.gk-sk-pane .woocommerce-form-login,
+.gk-sk-pane .woocommerce-form-register {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+}
+
+/* WooCommerce notices above form — soft cream pill */
+body.gk-auth-v4 .woocommerce-notices-wrapper .woocommerce-message,
+body.gk-auth-v4 .woocommerce-notices-wrapper .woocommerce-info,
+body.gk-auth-v4 .woocommerce-notices-wrapper .woocommerce-error {
+    list-style: none !important;
+    background: var(--gk-gold-soft) !important;
+    color: var(--gk-maroon) !important;
+    border: 1px solid rgba(244, 166, 35, 0.4) !important;
+    border-left: 4px solid var(--gk-gold) !important;
+    border-radius: 12px !important;
+    padding: 14px 18px !important;
+    margin: 16px auto !important;
+    max-width: 480px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    box-shadow: 0 4px 10px rgba(107, 19, 19, 0.05) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+body.gk-auth-v4 .woocommerce-notices-wrapper .woocommerce-error {
+    border-left-color: #c62828 !important;
+    background: #fff5f5 !important;
+    color: #8a1a1a !important;
+}
+body.gk-auth-v4 .woocommerce-notices-wrapper .woocommerce-message::before,
+body.gk-auth-v4 .woocommerce-notices-wrapper .woocommerce-info::before,
+body.gk-auth-v4 .woocommerce-notices-wrapper .woocommerce-error::before {
+    display: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Login + Register form columns
+══════════════════════════════════════════════════════════════ */
+body.gk-auth-v4 .u-columns,
+body.gk-auth-v4 #customer_login {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+body.gk-auth-v4 #customer_login .col-1,
+body.gk-auth-v4 #customer_login .col-2,
+body.gk-auth-v4 #customer_login > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    float: none !important;
+    padding: 0 !important;
+    margin: 0 0 24px !important;
+}
+
+/* Section card */
+body.gk-auth-v4 #customer_login h2 {
+    font-family: var(--gk-display) !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    color: var(--gk-maroon) !important;
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+    letter-spacing: 0.3px !important;
+    border: none !important;
+}
+
+/* The actual form */
+body.gk-auth-v4 .woocommerce-form-login,
+body.gk-auth-v4 .woocommerce-form-register {
+    background: #ffffff !important;
+    border: 1px solid var(--gk-border) !important;
+    border-radius: 16px !important;
+    padding: 22px 20px !important;
+    box-shadow: var(--gk-shadow) !important;
+    margin: 0 !important;
+}
+
+/* Form rows */
+body.gk-auth-v4 .form-row,
+body.gk-auth-v4 p.form-row {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 0 14px !important;
+    float: none !important;
+}
+
+/* Labels */
+body.gk-auth-v4 .woocommerce-form-login label,
+body.gk-auth-v4 .woocommerce-form-register label,
+body.gk-auth-v4 .form-row label {
+    display: block !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--gk-text) !important;
+    margin: 0 0 6px !important;
+    text-transform: none !important;
+    letter-spacing: 0.2px !important;
+}
+body.gk-auth-v4 .required,
+body.gk-auth-v4 .form-row .required {
+    color: var(--gk-maroon) !important;
+    text-decoration: none !important;
+}
+
+/* All text-like inputs — pill style */
+body.gk-auth-v4 input[type="text"],
+body.gk-auth-v4 input[type="email"],
+body.gk-auth-v4 input[type="password"],
+body.gk-auth-v4 input[type="tel"],
+body.gk-auth-v4 input[type="number"],
+body.gk-auth-v4 select {
+    width: 100% !important;
+    height: 48px !important;
+    padding: 0 14px !important;
+    border: 1.5px solid var(--gk-border) !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    color: var(--gk-text) !important;
+    font-family: var(--gk-body) !important;
+    font-size: 15px !important;
+    box-shadow: 0 2px 6px rgba(107, 19, 19, 0.03) !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+    transition: border-color 0.15s, box-shadow 0.15s !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+}
+body.gk-auth-v4 input[type="text"]:focus,
+body.gk-auth-v4 input[type="email"]:focus,
+body.gk-auth-v4 input[type="password"]:focus,
+body.gk-auth-v4 input[type="tel"]:focus,
+body.gk-auth-v4 input[type="number"]:focus,
+body.gk-auth-v4 select:focus {
+    border-color: var(--gk-maroon) !important;
+    box-shadow: 0 0 0 3px rgba(107, 19, 19, 0.12) !important;
+}
+body.gk-auth-v4 input::placeholder {
+    color: rgba(107, 19, 19, 0.35) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   XooWL phone row — IN +91 + phone number + Verify
+══════════════════════════════════════════════════════════════ */
+body.gk-auth-v4 .xoo-ml-phinput-cont {
+    display: flex !important;
+    gap: 8px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    margin: 0 0 12px !important;
+}
+body.gk-auth-v4 .xoo-ml-phinput-cont label { display: none !important; }
+
+/* Country code select pill */
+body.gk-auth-v4 .xoo-ml-phone-cc,
+body.gk-auth-v4 .xoo-ml-phinput-cont .select2-container,
+body.gk-auth-v4 .xoo-ml-phinput-cont .select2-selection {
+    flex: 0 0 92px !important;
+    height: 48px !important;
+    border: 1.5px solid var(--gk-border) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    box-shadow: 0 2px 6px rgba(107, 19, 19, 0.03) !important;
+}
+body.gk-auth-v4 .xoo-ml-phinput-cont .select2-selection__rendered {
+    line-height: 46px !important;
+    color: var(--gk-text) !important;
+    padding: 0 12px !important;
+    font-size: 15px !important;
+}
+body.gk-auth-v4 .xoo-ml-phinput-cont .select2-selection__arrow {
+    height: 46px !important;
+    right: 8px !important;
+}
+
+/* Phone input + verify row container */
+body.gk-auth-v4 .xoo-ml-has-cc,
+body.gk-auth-v4 .xoo-ml-inlinver-cont {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+body.gk-auth-v4 .xoo-ml-regphin {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+body.gk-auth-v4 input.xoo-ml-phone-input {
+    width: 100% !important;
+    height: 48px !important;
+    padding: 0 14px !important;
+    border: 1.5px solid var(--gk-border) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    font-size: 15px !important;
+    color: var(--gk-text) !important;
+}
+
+/* Verify button (the "VERIFY" link in the phone row) */
+body.gk-auth-v4 .xoo-ml-inline-verify,
+body.gk-auth-v4 span.xoo-ml-inline-verify {
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 48px !important;
+    padding: 0 18px !important;
+    background: #fff !important;
+    color: var(--gk-maroon) !important;
+    border: 1.5px solid var(--gk-maroon) !important;
+    border-radius: 10px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    transition: background 0.15s, color 0.15s !important;
+}
+body.gk-auth-v4 .xoo-ml-inline-verify:hover {
+    background: var(--gk-maroon) !important;
+    color: #fff !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   OTP row — input + SUBMIT, both as pills
+══════════════════════════════════════════════════════════════ */
+body.gk-auth-v4 .xoo-ml-inline-otp-cont {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    row-gap: 10px !important;
+    width: 100% !important;
+    margin: 12px 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+body.gk-auth-v4 .xoo-ml-inline-otp-cont input[type="text"],
+body.gk-auth-v4 .xoo-ml-inline-otp-cont input[type="number"],
+body.gk-auth-v4 .xoo-ml-inline-otp-cont input[type="tel"] {
+    flex: 1 1 0 !important;
+    height: 48px !important;
+    min-width: 0 !important;
+    padding: 0 14px !important;
+    border: 1.5px solid var(--gk-border) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    font-size: 15px !important;
+    letter-spacing: 3px !important;
+    color: var(--gk-text) !important;
+}
+body.gk-auth-v4 .xoo-ml-inline-otp-cont button,
+body.gk-auth-v4 .xoo-ml-inline-otp-cont input[type="submit"],
+body.gk-auth-v4 .xoo-ml-inline-otp-cont .xoo-ml-otp-submit,
+body.gk-auth-v4 .xoo-ml-inline-otp-cont span.xoo-ml-otp-submit {
+    flex: 0 0 auto !important;
+    height: 48px !important;
+    min-width: 110px !important;
+    padding: 0 22px !important;
+    border: none !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, var(--gk-maroon) 0%, var(--gk-maroon-lt) 100%) !important;
+    color: #fff !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 4px 12px rgba(107, 19, 19, 0.20) !important;
+    position: static !important;
+}
+body.gk-auth-v4 .xoo-ml-inline-otp-cont button:hover,
+body.gk-auth-v4 .xoo-ml-inline-otp-cont .xoo-ml-otp-submit:hover {
+    box-shadow: 0 6px 16px rgba(107, 19, 19, 0.30) !important;
+}
+
+/* OTP info text + resend — its OWN row, full-width */
+body.gk-auth-v4 .xoo-ml-otp-resend,
+body.gk-auth-v4 .xoo-ml-notice {
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    margin: 4px 0 0 !important;
+    padding: 10px 14px !important;
+    background: var(--gk-gold-soft) !important;
+    color: var(--gk-maroon) !important;
+    border: 1px solid rgba(244, 166, 35, 0.4) !important;
+    border-left: 4px solid var(--gk-gold) !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    list-style: none !important;
+    display: block !important;
+}
+/* Inner link/timer — no box of their own when nested inside .xoo-ml-otp-resend */
+body.gk-auth-v4 .xoo-ml-otp-resend .xoo-ml-otp-resend-link,
+body.gk-auth-v4 .xoo-ml-otp-resend .xoo-ml-otp-resend-timer {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    width: auto !important;
+    display: inline !important;
+}
+/* When resend-link/timer appear as standalone siblings (not nested) */
+body.gk-auth-v4 .xoo-ml-otp-resend-link:not(.xoo-ml-otp-resend .xoo-ml-otp-resend-link),
+body.gk-auth-v4 .xoo-ml-otp-resend-timer:not(.xoo-ml-otp-resend .xoo-ml-otp-resend-timer) {
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    margin: 4px 0 0 !important;
+    padding: 10px 14px !important;
+    background: var(--gk-gold-soft) !important;
+    color: var(--gk-maroon) !important;
+    border: 1px solid rgba(244, 166, 35, 0.4) !important;
+    border-left: 4px solid var(--gk-gold) !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    list-style: none !important;
+    display: block !important;
+}
+/* Hide empty notice / timer / resend containers (XooWL pre-renders them blank) */
+body.gk-auth-v4 .xoo-ml-otp-resend:empty,
+body.gk-auth-v4 .xoo-ml-otp-resend-link:empty,
+body.gk-auth-v4 .xoo-ml-otp-resend-timer:empty,
+body.gk-auth-v4 .xoo-ml-notice:empty,
+body.gk-auth-v4 .gk-sk-pane .woocommerce-error:empty,
+body.gk-auth-v4 .gk-sk-pane .woocommerce-message:empty,
+body.gk-auth-v4 .gk-sk-pane .woocommerce-info:empty {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    height: 0 !important;
+}
+
+body.gk-auth-v4 .xoo-ml-otp-resend a,
+body.gk-auth-v4 .xoo-ml-otp-resend-link a {
+    color: var(--gk-maroon) !important;
+    font-weight: 700 !important;
+    text-decoration: underline !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Buttons (Login with OTP, Login with Email & Password, Register)
+══════════════════════════════════════════════════════════════ */
+body.gk-auth-v4 .woocommerce-form-login > button,
+body.gk-auth-v4 .woocommerce-form-register > button,
+body.gk-auth-v4 .woocommerce-form-login > p > button.button,
+body.gk-auth-v4 .woocommerce-form-register > p > button.button,
+body.gk-auth-v4 .woocommerce-form-login button.woocommerce-Button,
+body.gk-auth-v4 .woocommerce-form-register button.woocommerce-Button,
+body.gk-auth-v4 input[type="submit"].button,
+body.gk-auth-v4 .xoo-ml-low-otp,
+body.gk-auth-v4 .xoo-ml-low-back,
+body.gk-auth-v4 a.xoo-ml-low-otp,
+body.gk-auth-v4 button.xoo-ml-low-otp {
+    display: block !important;
+    width: 100% !important;
+    height: 50px !important;
+    padding: 0 22px !important;
+    margin: 12px 0 0 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, var(--gk-maroon) 0%, var(--gk-maroon-lt) 100%) !important;
+    color: #ffffff !important;
+    font-family: var(--gk-body) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    cursor: pointer !important;
+    box-shadow: 0 6px 16px rgba(107, 19, 19, 0.20) !important;
+    transition: transform 0.15s, box-shadow 0.15s !important;
+    text-align: center !important;
+    line-height: 50px !important;
+    text-decoration: none !important;
+}
+body.gk-auth-v4 .woocommerce-form-login > button:hover,
+body.gk-auth-v4 .woocommerce-form-register > button:hover,
+body.gk-auth-v4 button.button.woocommerce-Button:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 8px 22px rgba(107, 19, 19, 0.28) !important;
+}
+
+/* Password field wrapper — make sure the eye button sits INSIDE not on top */
+body.gk-auth-v4 .password-input,
+body.gk-auth-v4 .woocommerce-form__input-wrapper {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+}
+/* WooCommerce password "show / hide" eye button — small overlay, not a giant pill */
+body.gk-auth-v4 .show-password-input,
+body.gk-auth-v4 button.show-password-input {
+    position: absolute !important;
+    top: 50% !important;
+    right: 12px !important;
+    transform: translateY(-50%) !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    color: var(--gk-maroon) !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    font-size: 14px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    z-index: 2 !important;
+}
+body.gk-auth-v4 .show-password-input:hover {
+    background: rgba(107, 19, 19, 0.08) !important;
+}
+/* Password input — leave room on the right for the eye button */
+body.gk-auth-v4 .password-input input[type="password"],
+body.gk-auth-v4 .password-input input[type="text"],
+body.gk-auth-v4 .woocommerce-form__input-wrapper input[type="password"] {
+    padding-right: 48px !important;
+}
+
+/* "Login with email & password" — secondary outlined style */
+body.gk-auth-v4 .xoo-ml-low-back,
+body.gk-auth-v4 a.xoo-ml-low-back,
+body.gk-auth-v4 button.xoo-ml-low-back {
+    background: #ffffff !important;
+    color: var(--gk-maroon) !important;
+    border: 1.5px solid var(--gk-maroon) !important;
+    box-shadow: 0 2px 8px rgba(107, 19, 19, 0.06) !important;
+}
+body.gk-auth-v4 .xoo-ml-low-back:hover {
+    background: var(--gk-maroon) !important;
+    color: #fff !important;
+}
+
+/* Lost password link */
+body.gk-auth-v4 .lost_password,
+body.gk-auth-v4 .lost_password a,
+body.gk-auth-v4 .woocommerce-LostPassword a {
+    color: var(--gk-maroon) !important;
+    font-size: 13px !important;
+    text-decoration: underline !important;
+}
+
+/* Privacy policy text */
+body.gk-auth-v4 .woocommerce-form-register__privacy-policy,
+body.gk-auth-v4 .woocommerce-privacy-policy-text {
+    font-size: 12.5px !important;
+    color: var(--gk-text-muted) !important;
+    line-height: 1.5 !important;
+    margin: 8px 0 4px !important;
+}
+body.gk-auth-v4 .woocommerce-privacy-policy-link {
+    color: var(--gk-maroon) !important;
+    text-decoration: underline !important;
+}
+
+/* Remember me checkbox */
+body.gk-auth-v4 .woocommerce-form-login__rememberme {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: 13px !important;
+    color: var(--gk-text) !important;
+    margin: 4px 0 12px !important;
+}
+
+/* WooCommerce inline errors inside the form */
+body.gk-auth-v4 .woocommerce-form-login .woocommerce-error,
+body.gk-auth-v4 .woocommerce-form-register .woocommerce-error,
+body.gk-auth-v4 ul.woocommerce-error {
+    background: #fff5f5 !important;
+    border: 1px solid rgba(198, 40, 40, 0.3) !important;
+    border-left: 4px solid #c62828 !important;
+    color: #8a1a1a !important;
+    border-radius: 10px !important;
+    padding: 12px 14px !important;
+    margin: 0 0 14px !important;
+    font-size: 13px !important;
+    list-style: none !important;
+}
+body.gk-auth-v4 .woocommerce-form-login .woocommerce-error::before { display: none !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   Responsive
+══════════════════════════════════════════════════════════════ */
+@media (max-width: 860px) {
+    .gk-sk-brand { flex: 0 0 260px; padding: 40px 22px 30px; }
+    .gk-sk-brand-name { font-size: 26px !important; }
+    .gk-sk-right { padding: 34px 28px 30px; }
+    .gk-sk-heading { font-size: 28px !important; }
+}
+
+@media (max-width: 700px) {
+    .gk-sk-shell {
+        padding: 0;
+        align-items: flex-start;
+        min-height: 100vh;
+        min-height: 100dvh;
+        background: var(--gk-cream);
+    }
+    .gk-sk-card {
+        flex-direction: column;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 100vh;
+        min-height: 100dvh;
+        height: auto;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        box-shadow: none;
+        border: none;
+    }
+    .gk-sk-right { background: transparent; }
+    .gk-sk-brand {
+        flex: 0 0 auto;
+        flex-direction: row;
+        padding: 16px 20px;
+        gap: 12px;
+        align-items: center;
+        text-align: left;
+        border-radius: 0 !important;
+        width: 100% !important;
+    }
+    .gk-sk-brand::before, .gk-sk-brand::after { display: none; }
+    .gk-sk-diya {
+        width: 48px; height: 48px;
+        margin: 0;
+        flex-shrink: 0;
+    }
+    .gk-sk-om { font-size: 24px; }
+    .gk-sk-brand-body {
+        align-items: flex-start;
+        flex: 1;
+        padding: 0;
+        gap: 1px;
+        justify-content: center;
+    }
+    .gk-sk-brand-name { font-size: 18px !important; }
+    .gk-sk-brand-tag, .gk-sk-feats, .gk-sk-foot, .gk-sk-brand-glow { display: none; }
+    .gk-sk-right { padding: 20px 20px 32px; }
+    .gk-sk-back {
+        padding: 6px 12px 6px 10px;
+        margin: 0 0 12px;
+        font-size: 12px;
+        gap: 4px;
+    }
+    .gk-sk-back svg { width: 14px; height: 14px; }
+    .gk-sk-heading { font-size: 24px !important; margin: 0 0 4px !important; }
+    .gk-sk-subheading { font-size: 13px !important; margin: 0 0 16px !important; }
+    .gk-sk-pill-wrap { height: 40px; margin: 0 0 16px; }
+    .gk-sk-tab { padding: 0 20px; font-size: 12px; }
+
+    /* Tighter form spacing */
+    .gk-sk-pane form .form-row,
+    .gk-sk-pane .form-row,
+    body.gk-auth-v4 .xoo-ml-regphin {
+        margin-bottom: 10px !important;
+    }
+    .gk-sk-pane label {
+        font-size: 13px !important;
+        margin-bottom: 4px !important;
+    }
+    .gk-sk-pane input,
+    .gk-sk-pane select,
+    body.gk-auth-v4 input.xoo-ml-phone-input,
+    body.gk-auth-v4 .xoo-ml-regphin select {
+        height: 44px !important;
+        font-size: 15px !important;
+        padding: 0 12px !important;
+    }
+
+    /* Compact yellow notices */
+    body.gk-auth-v4 .xoo-ml-otp-resend,
+    body.gk-auth-v4 .xoo-ml-otp-resend-link,
+    body.gk-auth-v4 .xoo-ml-otp-resend-timer,
+    body.gk-auth-v4 .xoo-ml-notice {
+        padding: 8px 12px !important;
+        font-size: 12px !important;
+        margin: 4px 0 0 !important;
+    }
+
+    /* Verify button */
+    body.gk-auth-v4 .xoo-ml-inline-verify,
+    body.gk-auth-v4 span.xoo-ml-inline-verify {
+        height: 44px !important;
+        padding: 0 14px !important;
+        font-size: 11.5px !important;
+    }
+
+    /* OTP input + submit stack full-width on phones */
+    body.gk-auth-v4 .xoo-ml-inline-otp-cont {
+        flex-direction: column !important;
+        gap: 6px !important;
+        margin: 8px 0 0 !important;
+    }
+    body.gk-auth-v4 .xoo-ml-inline-otp-cont input[type="text"],
+    body.gk-auth-v4 .xoo-ml-inline-otp-cont input[type="number"],
+    body.gk-auth-v4 .xoo-ml-inline-otp-cont input[type="tel"],
+    body.gk-auth-v4 .xoo-ml-inline-otp-cont button,
+    body.gk-auth-v4 .xoo-ml-inline-otp-cont .xoo-ml-otp-submit {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 44px !important;
+    }
+
+    /* Buttons tighter */
+    body.gk-auth-v4 .woocommerce-form-login > button,
+    body.gk-auth-v4 .woocommerce-form-register > button,
+    body.gk-auth-v4 .woocommerce-form-login > p > button.button,
+    body.gk-auth-v4 .woocommerce-form-register > p > button.button,
+    body.gk-auth-v4 button.button.woocommerce-Button,
+    body.gk-auth-v4 input[type="submit"].button,
+    body.gk-auth-v4 .xoo-ml-low-otp,
+    body.gk-auth-v4 .xoo-ml-low-back,
+    body.gk-auth-v4 a.xoo-ml-low-otp,
+    body.gk-auth-v4 button.xoo-ml-low-otp {
+        height: 46px !important;
+        line-height: 46px !important;
+        font-size: 13px !important;
+        margin: 8px 0 0 !important;
+    }
+
+    /* Checkbox / Remember me row */
+    body.gk-auth-v4 .woocommerce-form-login .woocommerce-form__label-for-checkbox,
+    body.gk-auth-v4 .woocommerce-form-login .woocommerce-form__input-checkbox {
+        font-size: 12.5px !important;
+    }
+
+    /* Lost password link */
+    body.gk-auth-v4 .lost_password,
+    body.gk-auth-v4 .lost_password a,
+    body.gk-auth-v4 .woocommerce-LostPassword a {
+        font-size: 12px !important;
+    }
+
+    /* Privacy text */
+    body.gk-auth-v4 .woocommerce-form-register__privacy-policy,
+    body.gk-auth-v4 .woocommerce-privacy-policy-text {
+        font-size: 11.5px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .gk-sk-shell { padding: 0 !important; }
+    .gk-sk-card { min-height: 100dvh; width: 100% !important; max-width: 100% !important; border-radius: 0 !important; margin: 0 !important; }
+    .gk-sk-brand { border-radius: 0 !important; width: 100% !important; }
+    .gk-sk-brand { padding: 14px 18px; }
+    .gk-sk-brand-name { font-size: 17px !important; }
+    .gk-sk-diya { width: 44px; height: 44px; }
+    .gk-sk-right { padding: 18px 16px 28px; flex: 1 1 auto; }
+    .gk-sk-heading { font-size: 22px !important; }
+    .gk-sk-subheading { font-size: 12.5px !important; margin: 0 0 14px !important; }
+    .gk-sk-pill-wrap { width: auto; max-width: 100%; height: 38px; margin: 0 0 14px; }
+    .gk-sk-tab { padding: 0 16px; font-size: 11.5px; }
+    .gk-sk-back { padding: 5px 10px 5px 8px; font-size: 11px; }
+    .gk-sk-pane input,
+    .gk-sk-pane select,
+    body.gk-auth-v4 input.xoo-ml-phone-input,
+    body.gk-auth-v4 .xoo-ml-regphin select {
+        height: 42px !important;
+        font-size: 14px !important;
+    }
+}

@@ -1,0 +1,33 @@
+{
+	"version": "0.4",
+	"title": "GK Testimonials",
+	"type": "section",
+	"content": [
+		{
+			"id": "gk_testi_section",
+			"elType": "section",
+			"settings": {
+				"structure": "10",
+				"content_width": { "unit": "px", "size": 1200, "sizes": [] },
+				"padding": { "unit": "px", "top": "90", "right": "0", "bottom": "90", "left": "0", "isLinked": false }
+			},
+			"elements": [
+				{
+					"id": "gk_testi_column",
+					"elType": "column",
+					"settings": { "_column_size": 100 },
+					"elements": [
+						{
+							"id": "gk_testi_html",
+							"elType": "widget",
+							"widgetType": "html",
+							"settings": {
+								"html": "<style>.gk-testi-section { padding: 90px 5%; background-color: var(--clr-white); font-family: var(--font-sans); text-align: center; } .gk-testi-title { font-size: 3.2rem; font-family: var(--font-serif); font-weight: 700; color: var(--clr-maroon); margin-bottom: 20px; letter-spacing: -0.5px; } .gk-testi-divider { width: 80px; height: 4px; background-color: var(--clr-orange); margin: 0 auto 50px; border-radius: 2px; } .gk-testi-slider-container { position: relative; max-width: 900px; margin: 0 auto; padding: 0 60px; box-sizing: border-box; } .gk-testi-viewport { overflow: hidden; width: 100%; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.06); } .gk-testi-track { display: flex; width: 300%; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); gap: 20px; } .gk-testi-card { min-width: calc(33.333% - 14px); background: #FFF9F0; padding: 50px 60px; border-radius: 20px; border-top: 4px solid var(--clr-gold); box-sizing: border-box; text-align: left; display: flex; flex-direction: column; } .gk-testi-quote-icon { font-size: 3rem; color: rgba(249, 115, 22, 0.15); margin-bottom: 25px; } .gk-testi-text { font-size: 1.25rem; color: var(--clr-text); line-height: 1.6; font-style: italic; margin-bottom: 30px; flex-grow: 1; } .gk-testi-author-wrapper { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(94, 26, 26, 0.1); padding-top: 20px; } .gk-testi-author-info { display: flex; align-items: center; gap: 15px; } .gk-testi-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--clr-orange); } .gk-testi-author { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; color: var(--clr-maroon); margin: 0; } .gk-testi-stars { color: #f59e0b; font-size: 1.1rem; letter-spacing: 2px; } .gk-testi-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: var(--clr-white); border: 2px solid var(--clr-orange); color: var(--clr-orange); width: 45px; height: 45px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(249, 115, 22, 0.15); } .gk-testi-arrow:hover { background: var(--clr-orange); color: var(--clr-white); }</style><section class=\"gk-testi-section\"><h2 class=\"gk-testi-title\">What Devotees Say</h2><div class=\"gk-testi-divider\"></div><div class=\"gk-testi-slider-container\"><button class=\"gk-testi-arrow gk-testi-prev\" onclick=\"gkTestiSlide(-1)\"><i class=\"fas fa-chevron-left\"></i></button><div class=\"gk-testi-viewport\"><div class=\"gk-testi-track\" id=\"gkTestiTrack\" style=\"transform: translateX(0%);\"><div class=\"gk-testi-card\"><i class=\"fas fa-quote-left gk-testi-quote-icon\"></i><p class=\"gk-testi-text\">“The pooja was performed perfectly and we received prasad within 3 days. Our family felt truly blessed.”</p><div class=\"gk-testi-author-wrapper\"><div class=\"gk-testi-author-info\"><img src=\"https://randomuser.me/api/portraits/men/32.jpg\" alt=\"Rohit Sharma\" class=\"gk-testi-avatar\"><h4 class=\"gk-testi-author\">Rohit Sharma</h4></div><div class=\"gk-testi-stars\">★★★★★</div></div></div><div class=\"gk-testi-card\"><i class=\"fas fa-quote-left gk-testi-quote-icon\"></i><p class=\"gk-testi-text\">“Very easy booking process and live streaming was clear. Highly recommended for online rituals.”</p><div class=\"gk-testi-author-wrapper\"><div class=\"gk-testi-author-info\"><img src=\"https://randomuser.me/api/portraits/women/44.jpg\" alt=\"Anita Verma\" class=\"gk-testi-avatar\"><h4 class=\"gk-testi-author\">Anita Verma</h4></div><div class=\"gk-testi-stars\">★★★★★</div></div></div><div class=\"gk-testi-card\"><i class=\"fas fa-quote-left gk-testi-quote-icon\"></i><p class=\"gk-testi-text\">“Authentic pandits and proper muhurat selection. It felt like we were present at the temple.”</p><div class=\"gk-testi-author-wrapper\"><div class=\"gk-testi-author-info\"><img src=\"https://randomuser.me/api/portraits/men/62.jpg\" alt=\"Vikram Gupta\" class=\"gk-testi-avatar\"><h4 class=\"gk-testi-author\">Vikram Gupta</h4></div><div class=\"gk-testi-stars\">★★★★★</div></div></div></div></div><button class=\"gk-testi-arrow gk-testi-next\" onclick=\"gkTestiSlide(1)\"><i class=\"fas fa-chevron-right\"></i></button></div><script>let gkTestiCurrent=0;const gkTestiTotal=3;function gkTestiSlide(d){gkTestiCurrent+=d;if(gkTestiCurrent<0){gkTestiCurrent=gkTestiTotal-1;}if(gkTestiCurrent>=gkTestiTotal){gkTestiCurrent=0;}const t=gkTestiCurrent*33.333;document.getElementById('gkTestiTrack').style.transform='translateX(-'+t+'%)';}</script></section>"
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,2555 @@
+/* ================= ADMIN FIX ================= */
+.wp-admin * {
+  writing-mode: initial !important;
+}
+
+/* ============================= */
+/* 🔥 1. ADD-ONS (SAFE VERSION) */
+/* ============================= */
+
+.fpf-multi-images > span {
+  display: flex !important;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+.fpf-multi-images__item {
+  display: inline-block !important;
+  width: 24%;
+  flex: 0 0 24%;
+}
+
+/* SAFE HIDE (DO NOT BREAK FUNCTION) */
+.fpf-multi-images__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Card styling */
+.fpf-multi-images__label {
+  width: 100%;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+/* Hover */
+.fpf-multi-images__label:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+  border-color: #f4a261;
+}
+
+/* Selected */
+.fpf-multi-images__input:checked + .fpf-multi-images__label {
+  border: 2px solid #f4a261;
+  background: #fff7f0;
+  box-shadow: 0 10px 22px rgba(244,162,97,0.2);
+}
+
+/* Added tag */
+.fpf-multi-images__input:checked + .fpf-multi-images__label::after {
+  content: "✓ Added";
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #f4a261;
+  font-weight: 600;
+}
+
+.fpf-multi-images__label span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* ============================= */
+/* 🔥 2. REMOVE UNWANTED UI */
+/* ============================= */
+
+.fpf-fields-config-wrapper,
+.wl-quantity-wrap,
+.quantity {
+  display: none !important;
+}
+
+.wl-addto-cart form.cart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ============================= */
+/* 🔥 3. BENEFITS SECTION */
+/* ============================= */
+
+.gk-benefits {
+  background: #F8F3ED;
+  padding: 60px 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.gk-benefits h2 {
+  font-size: 44px;
+  line-height: 1.2;
+  color: #6B1E1E;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.gk-benefits p {
+  font-size: 16px;
+  color: #6D6D6D;
+  max-width: 700px;
+  margin-bottom: 30px;
+}
+
+.gk-card {
+  background: #fff;
+  padding: 22px 20px 22px 40px;
+  border-radius: 14px;
+  font-size: 16px;
+  color: #333;
+  position: relative;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.gk-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.1);
+}
+
+.gk-card::before {
+  content: "✔";
+  position: absolute;
+  left: 15px;
+  top: 22px;
+  color: #C89B3C;
+  font-weight: bold;
+}
+
+/* ============================= */
+/* 🔥 4. CHADAVA GRID */
+/* ============================= */
+
+.chadava-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.chadava-container > * {
+  flex: 1 1 calc(50% - 12px);
+  max-width: calc(50% - 12px);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .chadava-container > * {
+    flex: 1 1 calc(33.33% - 12px);
+    max-width: calc(33.33% - 12px);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .chadava-container > * {
+    flex: 1 1 calc(25% - 12px);
+    max-width: calc(25% - 12px);
+  }
+}
+
+/* ============================= */
+/* 🔥 5. MOBILE FIXES */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+  .gk-benefits {
+    padding: 30px 15px !important;
+    gap: 15px;
+  }
+
+  .gk-card {
+    padding: 14px 14px 14px 38px;
+    font-size: 14px;
+  }
+
+  .how-card {
+    margin-bottom: 20px;
+    padding: 18px !important;
+  }
+
+  .how-card img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .about-row {
+    gap: 20px;
+  }
+
+  .about-image img {
+    height: 200px;
+  }
+
+  .product {
+    padding: 20px 15px !important;
+  }
+
+  .footer-container {
+    gap: 25px;
+  }
+
+  .footer-column {
+    margin-bottom: 10px;
+  }
+}
+
+/* ============================= */
+/* 🔥 6. SAFE GLOBAL FIXES */
+/* ============================= */
+
+/* Prevent overflow */
+body {
+  overflow-x: hidden;
+}
+
+/* Safe images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+/* ❌ Remove zoom icon (top right) 
+ * 
+ 
+selector .menu-item a {
+  display: block;
+  padding: 14px 18px;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+  font-weight: 500;
+}
+
+/* 🔥 Remove default Astra menu styling */
+.ast-mobile-popup-content .menu-item {
+  background: transparent !important;
+  border: none !important;
+  margin-bottom: 8px;
+}
+
+/* 🎯 Style links like cards */
+.ast-mobile-popup-content .menu-item a {
+  display: block;
+  padding: 14px 18px;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+  font-weight: 500;
+  background: #f9f7f3;
+}
+
+/* ✨ Hover / tap effect */
+.ast-mobile-popup-content .menu-item a:hover {
+  background: #FFF3E0;
+  color: #E89C1C;
+  transform: translateX(4px);
+}
+
+/* 🔥 Active / highlighted item */
+.ast-mobile-popup-content .menu-item a[href*="pooja"] {
+  background: #FFF3E0;
+  color: #E89C1C;
+  font-weight: 600;
+}
+
+/* 🧼 Remove weird separators */
+.ast-mobile-popup-content .menu-item {
+  border-bottom: none !important;
+}
+/* Top branding section */
+.ast-mobile-popup-content .widget {
+  padding: 16px 18px;
+  background: #FFF7EB;
+  border-bottom: 1px solid #f1ede7;
+}
+
+/* Title */
+.ast-mobile-popup-content .widget strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #6B1313;
+}
+
+/* Subtitle */
+.ast-mobile-popup-content .widget p {
+  font-size: 13px;
+  color: #7a7a7a;
+  margin-top: 4px;
+}
+.ast-mobile-popup-content .menu-item a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ast-mobile-popup-content .menu-item a {
+  padding: 16px 18px;
+  border-radius: 14px;
+}
+.ast-mobile-popup-content .ast-mobile-popup-close {
+  background: #fff;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  top: 16px;
+  right: 16px;
+}
+.ast-mobile-popup-content .menu-item:nth-child(4) {
+  margin-bottom: 14px;
+}
+/* Top branding section */
+.ast-mobile-popup-content .widget {
+  padding: 16px 18px;
+  background: #FFF7EB;
+  border-bottom: 1px solid #f1ede7;
+}
+
+/* Title */
+.ast-mobile-popup-content .widget strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #6B1313;
+}
+
+/* Subtitle */
+.ast-mobile-popup-content .widget p {
+  font-size: 13px;
+  color: #7a7a7a;
+  margin-top: 4px;
+}
+/* ── My Account: login form styles only (dashboard handled by plugin) ── */
+
+/* ── Hide Billing/Shipping address on order detail page ── */
+.woocommerce-column--billing-address,
+.woocommerce-column--shipping-address,
+.woocommerce-order-details__address,
+.woocommerce-customer-details,
+.woocommerce-customer-details > h2,
+.col-1.woocommerce-column.woocommerce-column--1.woocommerce-column--billing-address,
+.col-2.woocommerce-column.woocommerce-column--2.woocommerce-column--shipping-address {
+    display: none !important;
+}
+
+.woocommerce form.login,
+.woocommerce form.register {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  border: 1px solid #f3e6e0;
+}
+.woocommerce input.input-text {
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid #e6d5cf;
+  background: #fffaf7;
+}
+
+.woocommerce input.input-text:focus {
+  border-color: #8B1E1E;
+  box-shadow: 0 0 0 2px rgba(139,30,30,0.1);
+}.woocommerce button.button {
+  background: linear-gradient(135deg, #8B1E1E, #c0392b);
+  border-radius: 30px;
+  padding: 12px 28px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.woocommerce button.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(139,30,30,0.25);
+}
+.woocommerce h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #8B1E1E;
+}
+
+/* Wrapper */
+.gk-chadava-wrapper {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* Heading */
+.gk-chadava-heading {
+  text-align: center;
+  font-size: 28px;
+  color: #8B1A1A;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+/* Card */
+.gk-chadava-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+  border: 1px solid #f3e7d7;
+  transition: 0.2s;
+}
+
+.gk-chadava-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Left side */
+.gk-card-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2b2b2b;
+  margin-bottom: 6px;
+}
+
+.gk-card-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #b5451b;
+}
+
+/* Right side button */
+.gk-add-btn {
+  background: #f4a825;
+  color: #fff;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.gk-add-btn:hover {
+  background: #d9901f;
+}
+
+/* Quantity pill */
+.gk-add-btn.added {
+  background: #8B1A1A;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+}
+
+.gk-add-btn .minus,
+.gk-add-btn .plus {
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+/* WRAPPER */
+.gk-chadava-wrapper {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.gk-chadava-heading {
+  text-align: center;
+  font-size: 28px;
+  color: #8B1A1A;
+  margin-bottom: 25px;
+}
+
+/* CARD */
+.gk-chadava-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  border: 1px solid #f3e7d8;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: #fff;
+}
+
+/* LEFT */
+.gk-card-left {
+  flex: 1;
+}
+
+.gk-card-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.gk-card-desc {
+  font-size: 12px;
+  color: #777;
+  margin: 4px 0 8px;
+}
+
+.gk-card-price {
+  color: #b5451b;
+  font-weight: 700;
+}
+
+/* RIGHT */
+.gk-card-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* SMALL IMAGE (FIXED) */
+.gk-card-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* BUTTON */
+.gk-add-btn {
+  background: #f4a629;
+  border: none;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gk-add-btn.added {
+  background: #8B1A1A;
+}
+
+/* QTY */
+.gk-qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #8B1A1A;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.gk-qty span {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* 🔥 BOTTOM BAR FIXED */
+#gk-total-bar {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 20px);
+  max-width: 750px;
+
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 16px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  z-index: 9999;
+}
+/* 🔥 FINAL FLOATING BOTTOM BAR */
+
+/* FORCE STICKY BAR ABOVE EVERYTHING */
+#gk-total-bar {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+
+  width: calc(100% - 20px);
+  max-width: 750px;
+
+  z-index: 999999 !important; /* 🔥 ULTRA HIGH */
+}
+
+/* FIX ELEMENTOR FOOTER OVERLAP */
+footer,
+.elementor-location-footer,
+.elementor-section {
+  z-index: 1 !important;
+}
+
+/* PREVENT PAGE CONTENT FROM HIDING BAR */
+body {
+  padding-bottom: 120px;
+}
+/*  footer fixes*/
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.elementor-section:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 2 !important;
+}
+
+/*
+ * GrahKalyan – Checkout Redesign CSS
+ * Paste into: Appearance > Customize > Additional CSS
+ *
+ * Makes your checkout match the clean, card-based look of Vaikuntha/competitors
+ */
+
+/* ── Page background ── */
+body.woocommerce-checkout {
+    background: #FBF5EE !important;
+}
+
+/* ── Main layout ── */
+.woocommerce-checkout #customer_details,
+.woocommerce-checkout #order_review_heading,
+.woocommerce-checkout #order_review {
+    font-family: inherit;
+}
+
+/* ── Section headings ── */
+.woocommerce-checkout h3,
+.woocommerce-billing-fields > h3,
+.woocommerce-shipping-fields > h3,
+.woocommerce-additional-fields > h3 {
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    color: #8B1A1A !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1.5px solid rgba(139,26,26,0.15) !important;
+    margin-bottom: 18px !important;
+}
+
+/* ── Wrap billing section in a card ── */
+.woocommerce-billing-fields {
+    background: #ffffff;
+    border: 1.5px solid #e2c9b8;
+    border-radius: 14px;
+    padding: 22px 24px !important;
+    margin-bottom: 18px !important;
+}
+
+/* ── All input fields ── */
+.woocommerce-checkout .input-text,
+.woocommerce-checkout input[type="text"],
+.woocommerce-checkout input[type="email"],
+.woocommerce-checkout input[type="tel"],
+.woocommerce-checkout select,
+.woocommerce-checkout textarea {
+    border: 1.5px solid #E0D0C0 !important;
+    border-radius: 9px !important;
+    padding: 11px 14px !important;
+    font-size: 14.5px !important;
+    background: #FDFAF7 !important;
+    color: #333 !important;
+    transition: border-color 0.2s, box-shadow 0.2s !important;
+    box-shadow: none !important;
+}
+
+.woocommerce-checkout .input-text:focus,
+.woocommerce-checkout input:focus,
+.woocommerce-checkout select:focus,
+.woocommerce-checkout textarea:focus {
+    border-color: #8B1A1A !important;
+    box-shadow: 0 0 0 3px rgba(139, 26, 26, 0.08) !important;
+    outline: none !important;
+    background: #fff !important;
+}
+
+/* ── Form field labels ── */
+.woocommerce-checkout label {
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: #555 !important;
+    margin-bottom: 5px !important;
+}
+
+/* ── Required star ── */
+.woocommerce-checkout .required {
+    color: #C0392B !important;
+}
+
+/* ── Order summary card ── */
+#order_review {
+    background: #fff !important;
+    border: 1.5px solid #e2c9b8 !important;
+    border-radius: 14px !important;
+    padding: 22px 24px !important;
+}
+
+#order_review_heading {
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    color: #8B1A1A !important;
+}
+
+/* ── Order table inside summary ── */
+.woocommerce-checkout-review-order-table {
+    border: none !important;
+    font-size: 14px !important;
+}
+
+.woocommerce-checkout-review-order-table th {
+    font-weight: 700 !important;
+    color: #8B1A1A !important;
+    border-bottom: 1.5px solid #f0e0d0 !important;
+    padding: 10px 0 !important;
+}
+
+.woocommerce-checkout-review-order-table td,
+.woocommerce-checkout-review-order-table th {
+    border-right: none !important;
+    border-left: none !important;
+    padding: 8px 0 !important;
+}
+
+.woocommerce-checkout-review-order-table .order-total td,
+.woocommerce-checkout-review-order-table .order-total th {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #8B1A1A !important;
+    border-top: 2px solid #8B1A1A !important;
+    padding-top: 12px !important;
+}
+
+/* ── Payment section ── */
+#payment {
+    background: #fff !important;
+    border: 1.5px solid #e2c9b8 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+}
+
+#payment .payment_methods {
+    border-bottom: 1.5px solid #f0e0d0 !important;
+    padding: 14px 20px !important;
+}
+
+#payment .payment_box {
+    background: #FFF8F0 !important;
+    border-radius: 0 !important;
+    font-size: 13.5px !important;
+    color: #666 !important;
+}
+
+#payment div.place-order {
+    padding: 16px 20px !important;
+    background: #fff !important;
+}
+
+/* ── Place Order button ── */
+#place_order,
+.woocommerce-checkout #place_order {
+    background: #8B1A1A !important;
+    border: none !important;
+    border-radius: 10px !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px !important;
+    padding: 15px 24px !important;
+    width: 100% !important;
+    cursor: pointer !important;
+    transition: background 0.2s, transform 0.1s !important;
+}
+
+#place_order:hover {
+    background: #6B1212 !important;
+    transform: translateY(-1px) !important;
+}
+
+#place_order:active {
+    transform: translateY(0) !important;
+}
+
+/* ── Ship to different address toggle ── */
+.woocommerce-shipping-fields .shipping_address {
+    background: #fff;
+    border: 1.5px solid #e2c9b8;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 12px;
+}
+
+/* ── Order notes section ── */
+.woocommerce-additional-fields__field-wrapper textarea {
+    min-height: 90px !important;
+    resize: vertical !important;
+}
+
+/* ── Notice / error messages ── */
+.woocommerce-error,
+.woocommerce-message,
+.woocommerce-info {
+    border-radius: 10px !important;
+    font-size: 14px !important;
+}
+
+.woocommerce-error {
+    border-top-color: #8B1A1A !important;
+    background: #fff5f5 !important;
+}
+
+/* ── Remove "Shipment" row which shows confusing message ── */
+/* Uncomment the line below if you want to hide the shipping row */
+/* .woocommerce-checkout-review-order-table .shipping { display: none !important; } */
+
+/* ── Mobile responsive ── */
+@media (max-width: 768px) {
+    .woocommerce-billing-fields,
+    #order_review,
+    #payment {
+        padding: 16px !important;
+    }
+}
+.woocommerce-shipping-totals,
+.shipping,
+#ship-to-different-address,
+.woocommerce-shipping-fields {
+    display: none !important;
+}
+
+/* Hide only order notes textarea */
+#order_comments_field {
+    display: none !important;
+}
+
+/* Hide "Additional Information" heading */
+.woocommerce-additional-fields > h3 {
+    display: none !important;
+}
+
+/* ===== FINAL CHECKOUT UI ===== */
+
+/* ===== PRODUCT LAYOUT ===== */
+.woocommerce-checkout-review-order-table .product-name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+/* remove default qty */
+.woocommerce-checkout-review-order-table .product-name small,
+.woocommerce-checkout-review-order-table .product-name .product-quantity {
+    display: none !important;
+}
+
+/* spacing */
+.woocommerce-checkout-review-order-table tr.cart_item {
+    padding-bottom: 12px;
+}
+
+/* alignment */
+.woocommerce-checkout-review-order-table td {
+    vertical-align: middle;
+}
+
+/* ===== CARD ===== */
+.woocommerce-checkout-review-order {
+    border-radius: 16px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #eee;
+}
+
+/* divider */
+.woocommerce-checkout-review-order-table tr {
+    border-bottom: 1px solid #f3e5dc;
+}
+
+/* price */
+.woocommerce-checkout-review-order-table .product-total {
+    font-weight: 600;
+    color: #8B1A1A;
+}
+
+/* ===== COMPACT MINUS DESIGN ===== */
+
+.gk-qty {
+    display: inline-flex;
+    align-items: center;
+    background: #8B1A1A;
+    border-radius: 999px;
+    padding: 2px 6px;
+    height: 28px;
+}
+
+/* minus */
+.gk-minus {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: #F4A825;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* number */
+.gk-num {
+    min-width: 20px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    margin: 0 6px;
+}
+
+/* hover */
+.gk-minus:hover {
+    background: #e6951f;
+}
+/* ===== SWIGGY STYLE QTY ===== */
+
+.gk-qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid #8B1A1A;
+    border-radius: 999px;
+    padding: 2px;
+    background: #fff;
+}
+
+/* buttons */
+.gk-minus,
+.gk-plus {
+    width: 26px;
+    height: 26px;
+    border: none;
+    background: transparent;
+    color: #8B1A1A;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* number */
+.gk-num {
+    min-width: 24px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #8B1A1A;
+}
+
+/* hover */
+.gk-minus:hover,
+.gk-plus:hover {
+    background: #fdf1ec;
+}
+
+.elementor-loop-container {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.elementor-loop-container {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .elementor-loop-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .elementor-loop-container {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Chadava product page only */
+/* =========================
+   GK CHADAVA QTY DESIGN (IMPROVED)
+========================= */
+
+.postid-8217 .gk-qty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 110px;
+  height: 40px;
+
+  background: #8B1A1A;
+  border-radius: 999px;
+
+  padding: 6px;
+  gap: 6px;
+
+  box-shadow: 0 4px 12px rgba(139, 26, 26, 0.2);
+}
+
+/* ➖ ➕ Buttons */
+.postid-8217 .gk-minus,
+.postid-8217 .gk-plus {
+  width: 28px;
+  height: 28px;
+
+  background: #ffffff;
+  color: #8B1A1A;
+
+  border-radius: 50%;
+  border: none;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.postid-8217 .gk-minus:hover,
+.postid-8217 .gk-plus:hover {
+  background: #fbeaea;
+  transform: scale(1.05);
+}
+
+/* 🔢 Number */
+.postid-8217 .gk-num {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  min-width: 20px;
+  text-align: center;
+}
+.postid-8217 .gk-qty {
+  backdrop-filter: blur(6px);
+}
+
+/* ============================================================
+   ✅ SECTION 18 — CHADAVA QTY SYSTEM (AUTO-PILOT)
+   ─────────────────────────────────────────────────────────────
+   This applies to ALL Single Product pages (Kedarnath, Tirupati, etc.)
+   automatically. It will NOT affect the Checkout page.
+   ============================================================ */
+
+/* ── ADD button (initial "ADD +" state) ── */
+.single-product .gk-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #F4A825;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.single-product .gk-add-btn:hover {
+  background: #d9901f;
+  transform: translateY(-1px);
+}
+
+.single-product .gk-add-btn.added {
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+
+.single-product .gk-add-btn.added:hover {
+  background: transparent;
+  transform: none;
+}
+
+/* ── QTY pill (shown after ADD is clicked) ── */
+.single-product .gk-qty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 104px;
+  height: 38px;
+  background: #8B1A1A;
+  border-radius: 999px;
+  padding: 4px;
+  box-sizing: border-box !important;
+  box-shadow: 0 4px 10px rgba(139, 26, 26, 0.2);
+}
+
+/* ── Minus & Plus buttons ── */
+.single-product .gk-minus,
+.single-product .gk-plus {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex-shrink: 0;
+  background: #8B1A1A;
+  color: #ffffff;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-sizing: border-box !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Number in center ── */
+.single-product .gk-num {
+  flex: 1;
+  text-align: center;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  min-width: 20px;
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  user-select: none;
+}
+
+/* ── Sticky bottom bar (Swiggy-style) ── */
+.single-product #gk-total-bar {
+  position: fixed !important;
+  bottom: 16px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: calc(100% - 28px);
+  max-width: 750px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+  z-index: 99999 !important;
+  border: 1px solid #f0e0d0;
+}
+
+/* ── "MAKE OFFERING 🙏" button ── */
+.single-product #gk-bar-btn {
+  background: #8B1A1A;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.single-product #gk-bar-btn:hover {
+  background: #6B1212;
+  transform: translateY(-1px);
+}
+
+/* ── Layout Fix ── */
+.single-product body {
+  padding-bottom: 90px !important;
+}
+
+
+/* checkout */
+
+/* ROOT */
+#gkux-root {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* BOX */
+.gkux-box {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+  border: 1px solid #eee;
+}
+
+/* TITLE */
+.gkux-title {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* ROW */
+.gkux-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* LABEL */
+.gkux-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+/* INPUT */
+.gkux-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+/* MEMBER ROW */
+.gkux-member {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* ADD BUTTON */
+.gkux-btn {
+  background: #f4a825;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* CTA */
+.gkux-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #f4a825;
+  padding: 18px;
+  border: none;
+  font-size: 16px;
+  z-index: 999;
+}
+
+/* spacing */
+body {
+  padding-bottom: 90px;
+}
+
+
+/* ============================================================
+   ✅ SECTION 19 — CHECKOUT PAGE (SCOPED SAFE)
+   ───────────────────────────────────────────────────────────── */
+
+body.woocommerce-checkout #place_order {
+  background: #8B1A1A !important;
+  border: none !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.4px !important;
+  padding: 15px 24px !important;
+  width: 100% !important;
+  cursor: pointer !important;
+  transition: background 0.2s, transform 0.1s !important;
+}
+
+body.woocommerce-checkout #place_order:hover {
+  background: #6B1212 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Hide defaults on checkout */
+body.woocommerce-checkout .quantity,
+body.woocommerce-checkout .wl-quantity-wrap,
+body.woocommerce-checkout .woocommerce-shipping-totals,
+body.woocommerce-checkout .woocommerce-shipping-fields,
+body.woocommerce-checkout #ship-to-different-address,
+body.woocommerce-checkout #order_comments_field,
+body.woocommerce-checkout .woocommerce-additional-fields > h3 {
+  display: none !important;
+}
+
+/* ;login */
+
+.gk-login-modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  z-index:9999;
+  justify-content:center;
+  align-items:center;
+}
+
+.gk-login-box {
+  width:800px;
+  display:flex;
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.gk-login-left {
+  width:40%;
+  background:#ff7a00;
+  color:#fff;
+  padding:40px;
+}
+
+.gk-login-right {
+  width:60%;
+  padding:40px;
+}
+
+.gk-login-right input {
+  width:100%;
+  padding:14px;
+  margin:15px 0;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+.gk-login-right button {
+  width:100%;
+  padding:14px;
+  background:#0f7a5a;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.gk-login-close {
+  position:absolute;
+  top:20px;
+  right:25px;
+  cursor:pointer;
+}
+
+
+/* wcfm */
+#wcfmmp-menu {
+    width: 240px;
+    background: linear-gradient(180deg, #fff7e6, #fff);
+    border-right: 1px solid #f1e4d3;
+}
+
+#wcfmmp-menu ul li a {
+    padding: 14px 20px;
+    font-size: 15px;
+    color: #5a4a3f;
+    border-radius: 10px;
+    margin: 4px 10px;
+}
+
+#wcfmmp-menu ul li.active a {
+    background: linear-gradient(135deg, #ff8a00, #ff5e00);
+    color: #fff;
+}
+
+/*  language button*/
+.gk-lang {
+  position: relative;
+}
+
+.gk-lang-btn {
+  background: #FFF9F0;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  color: #8B1A1A;
+  cursor: pointer;
+}
+
+.gk-lang-menu {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  display: none;
+}
+
+.gk-lang-menu a {
+  display: block;
+  padding: 10px 14px;
+  color: #2A1B1B;
+  text-decoration: none;
+}
+
+.gk-lang-menu a:hover {
+  background: #FFF9F0;
+}
+
+.gk-lang-menu.show {
+  display: block;
+}
+
+/* hide gtranslate UI */
+.gtranslate_wrapper,
+.gtranslate_float {
+  display: none !important;
+}
+/* =========================
+   CHADAVA SHORT DESC FIX
+========================= */
+
+.gk-meta {
+  background: #fffaf4 !important;
+  border: 1px solid #f1e4d3 !important;
+  box-shadow: 0 6px 18px rgba(107, 19, 19, 0.06) !important;
+
+  padding: 12px 14px !important;
+  border-radius: 12px !important;
+
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  color: #4a3a2a !important;
+
+  display: block !important;
+}
+
+.gk-meta br {
+  display: block;
+  margin-bottom: 4px;
+}
+/* sticky menu mobile */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #f7efe5;
+  border-top: 1px solid #e8dccb;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+  z-index: 9999;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+  
+  /* Hidden by default */
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+/* Visible state */
+.mobile-bottom-nav.is-visible {
+  transform: translateY(0);
+}
+
+.mobile-bottom-nav .nav-item {
+  text-align: center;
+  font-size: 11px;
+  color: #333;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.mobile-bottom-nav img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Mobile only */
+@media (min-width: 768px) {
+  .mobile-bottom-nav { display: none !important; }
+}
+
+/* Only add padding when nav is showing */
+body.nav-visible {
+  padding-bottom: 75px !important;
+}
+
+/* Safari iOS specific fix */
+@supports (padding: max(0px)) {
+  .mobile-bottom-nav {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}
+/* add to cart button */
+@media (max-width: 767px) {
+  body.single-product .single_add_to_cart_button {
+    display: block;
+    width: 80%;
+    margin: 12px auto !important;
+    text-align: center;
+  }
+}
+/* ===================================== */
+/* 🔥 FINAL PRODUCT PAGE FIX (GK CLEAN) */
+/* ===================================== */
+
+/* ❌ REMOVE BAD GLOBAL FLEX (OVERRIDE IT) */
+body.single-product .summary {
+  display: block !important;
+}
+
+/* ========================= */
+/* 🔥 TIMER FIX */
+/* ========================= */
+
+.pooja-timer {
+  display: flex !important;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+
+.pooja-timer .timer-box {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 60px;
+  padding: 8px 10px;
+
+  background: #fff5eb;
+  border-radius: 10px;
+}
+
+.pooja-timer span {
+  font-weight: 700;
+  font-size: 16px;
+  color: #a94400;
+}
+
+.pooja-timer p {
+  font-size: 10px;
+  margin: 0;
+  color: #666;
+}
+
+.pooja-timer-wrapper {
+  text-align: left;
+}
+
+.pooja-timer-heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: #a94400;
+  margin-bottom: 6px;
+}
+
+.pooja-timer {
+  display: flex;
+  gap: 8px;
+}
+
+.timer-box {
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  min-width: 55px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.timer-box span {
+  display: block;
+  font-weight: 700;
+  font-size: 16px;
+  color: #a94400;
+}
+
+.timer-box p {
+  font-size: 11px;
+  margin: 2px 0 0;
+  color: #666;
+}
+
+/* mobile */
+@media (max-width: 767px) {
+  .pooja-timer-wrapper {
+    text-align: center;
+  }
+
+  .pooja-timer {
+    justify-content: center;
+  }
+}
+
+/* TIMER WRAPPER */
+.pooja-timer {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+/* TIMER BOX */
+.timer-box {
+  background: #ffffff; /* make it visible */
+  padding: 10px 8px;
+  border-radius: 10px;
+  min-width: 60px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+
+/* NUMBER */
+.timer-box span {
+  display: block;
+  font-weight: 700;
+  font-size: 16px;
+  color: #a94400;
+}
+
+/* LABEL */
+.timer-box p {
+  font-size: 11px;
+  margin: 2px 0 0;
+  color: #666;
+}
+
+/* 📱 MOBILE FIX */
+@media (max-width: 767px) {
+  .pooja-timer {
+    justify-content: center; /* center align */
+  }
+
+  .timer-box {
+    min-width: 55px;
+    padding: 8px;
+  }
+}
+
+/* ========================= */
+/* 🔥 BOOK BUTTON FIX */
+/* ========================= */
+
+/* RESET BROKEN RULE */
+body.single-product .single_add_to_cart_button {
+  width: auto !important;
+  margin: 0 !important;
+}
+
+/* CENTER PROPERLY */
+@media (max-width: 767px) {
+
+  .single-product .cart {
+    display: flex;
+    justify-content: center;
+  }
+
+  .single-product .single_add_to_cart_button {
+    display: inline-flex !important;
+    justify-content: center;
+    align-items: center;
+
+    padding: 14px 28px;
+    border-radius: 999px;
+
+    min-width: 220px;
+    width: auto !important;
+
+    margin: 16px auto !important;
+  }
+
+}
+
+/* HIDE MOBILE FOOTER ON DESKTOP */
+@media (min-width: 768px) {
+  .gk-mobile-footer {
+    display: none !important;
+  }
+}
+
+/* HIDE DESKTOP FOOTER ON MOBILE */
+@media (max-width: 767px) {
+  .gk-desktop-footer {
+    display: none !important;
+  }
+}
+body:not(.wp-admin) {
+}
+
+
+/* =========================
+   FINAL CITY FILTER
+========================= */
+
+.city-filter-wrapper{
+    width:100%;
+    overflow:hidden;
+    position:relative;
+}
+
+#city-filter{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    overflow-x:auto;
+    overflow-y:hidden;
+
+    white-space:nowrap;
+
+    width:100%;
+
+    padding:8px 6px 14px;
+
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+
+    scrollbar-width:none;
+}
+
+#city-filter::-webkit-scrollbar{
+    display:none;
+}
+
+/* BUTTONS */
+#city-filter button{
+    border:none;
+    outline:none;
+
+    padding:12px 22px;
+
+    border-radius:999px;
+
+    background:#f2ab1d;
+    color:#fff;
+
+    font-size:14px;
+    font-weight:700;
+
+    flex-shrink:0;
+
+    cursor:pointer;
+
+    transition:all 0.25s ease;
+
+    box-shadow:
+      0 4px 12px rgba(242,171,29,0.18);
+}
+
+/* ACTIVE */
+#city-filter button.active{
+    background:#7d1111;
+
+    box-shadow:
+      0 8px 18px rgba(125,17,17,0.28);
+}
+
+/* HOVER */
+#city-filter button:hover{
+    transform:translateY(-2px);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    #city-filter{
+        gap:10px;
+        padding-bottom:10px;
+    }
+
+    #city-filter button{
+        padding:10px 18px;
+        font-size:13px;
+    }
+
+}
+
+/* FIX CITY FILTER CLICK ISSUE */
+
+#city-filter,
+#city-filter *{
+    pointer-events:auto !important;
+}
+
+#city-filter{
+    position:relative;
+    z-index:9999;
+}
+
+.city-filter-wrapper{
+    position:relative;
+    z-index:9999;
+}
+
+#city-filter button{
+    background:#f4b12a;
+    color:#fff;
+    font-weight:600;
+}
+
+#city-filter button.active{
+    background:linear-gradient(135deg,#7d1111,#a31b1b);
+    transform:translateY(-2px);
+}
+
+/* mobile-bottom-nav iOS safe area fix */
+.mobile-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom) !important;
+  background: #f7efe5 !important;
+  box-shadow: 
+    0 -2px 10px rgba(0,0,0,0.08),
+    0 40px 0 #f7efe5;
+}
+
+.mobile-bottom-nav::after {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: #f7efe5;
+  z-index: -1;
+}
+
+/* =========================
+   GKX9 PREMIUM STICKY BAR
+========================= */
+
+.gkx9-mobile-pooja-bar-wrap{
+    position:fixed !important;
+    left:0;
+    bottom:0;
+    width:100%;
+    z-index:999999;
+    pointer-events:none;
+}
+
+.gkx9-mobile-pooja-bar{
+    pointer-events:auto;
+    width:calc(100% - 40px);
+    max-width:980px;
+    margin:0 auto 14px auto;
+    background:rgba(255,250,245,0.96);
+    backdrop-filter:blur(10px);
+    border:1px solid #eadfd2;
+    border-radius:18px;
+    padding:10px 14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    box-shadow:0 8px 22px rgba(0,0,0,0.08);
+}
+
+.gkx9-left-info{
+    display:flex;
+    flex-direction:column;
+    line-height:1.05;
+}
+
+.gkx9-slot-label{
+    font-size:11px;
+    font-weight:600;
+    color:#8b1e1e;
+    margin-bottom:4px;
+}
+
+.gkx9-live-price{
+    font-size:18px;
+    font-weight:700;
+    color:#7a1515;
+}
+
+.gkx9-book-btn{
+    border:none !important;
+    background:linear-gradient(135deg,#c1272d,#8b1e1e) !important;
+    color:#fff !important;
+    border-radius:14px;
+    min-width:220px;
+    height:48px;
+    padding:0 22px;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:0.3px;
+    cursor:pointer;
+    box-shadow:0 5px 14px rgba(139,30,30,0.18);
+    transition:0.25s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.gkx9-book-btn:hover{
+    transform:translateY(-1px);
+    background:linear-gradient(135deg,#b71f25,#7c1717) !important;
+}
+
+/* FORCE STICKY BUTTON COLOR */
+.gkx9-mobile-pooja-bar .gkx9-book-btn,
+.gkx9-mobile-pooja-bar a.gkx9-book-btn,
+.gkx9-mobile-pooja-bar button.gkx9-book-btn{
+    background:#9b1c1c !important;
+    background-image:linear-gradient(135deg,#c1272d,#8b1e1e) !important;
+    color:#ffffff !important;
+    border:none !important;
+    opacity:1 !important;
+    box-shadow:0 5px 14px rgba(139,30,30,0.20) !important;
+    -webkit-text-fill-color:#ffffff !important;
+}
+
+.gkx9-mobile-pooja-bar .gkx9-book-btn *,
+.gkx9-mobile-pooja-bar a.gkx9-book-btn *,
+.gkx9-mobile-pooja-bar button.gkx9-book-btn *{
+    color:#ffffff !important;
+    fill:#ffffff !important;
+}
+
+.gkx9-mobile-pooja-bar .gkx9-book-btn:hover,
+.gkx9-mobile-pooja-bar a.gkx9-book-btn:hover,
+.gkx9-mobile-pooja-bar button.gkx9-book-btn:hover{
+    background:#8b1e1e !important;
+    background-image:linear-gradient(135deg,#b71f25,#7a1515) !important;
+    color:#ffffff !important;
+}
+
+@media(max-width:1024px){
+    .gkx9-mobile-pooja-bar{
+        width:calc(100% - 28px);
+        padding:10px 12px;
+    }
+    .gkx9-book-btn{ min-width:180px; }
+}
+
+@media(max-width:768px){
+    body.single-product{ padding-bottom:76px; }
+    .gkx9-mobile-pooja-bar{
+        width:calc(100% - 14px);
+        margin:0 auto 8px auto;
+        padding:8px 10px;
+        border-radius:16px;
+        gap:10px;
+    }
+    .gkx9-slot-label{ font-size:10px; }
+    .gkx9-live-price{ font-size:15px; }
+    .gkx9-book-btn{
+        flex:1;
+        min-width:auto;
+        height:42px;
+        border-radius:12px;
+        font-size:14px;
+        padding:0 14px;
+    }
+}
+
+/* LOOP GRID */
+.elementor-heading-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+
+
+/* ===============================================
+   GRAH KALYAN HEADER — FINAL FIXED VERSION
+   Fixes: sticky on all devices, tablet dead zone,
+   user icon overlap, z-index stack
+   =============================================== */
+
+/* ── BASE: STICKY ON ALL SCREENS ── */
+.gk-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #FFF9F0;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+/* Desktop gets backdrop blur */
+@media (min-width: 1024px) {
+  .gk-header {
+    background: rgba(255,249,240,0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+/* ── SPACER: ALWAYS SHOWN (prevents content hiding under fixed header) ── */
+/* Height = exact header height. Adjust if gap is too big/small */
+.gk-header-spacer {
+  display: block !important;
+  height: 66px; /* desktop: 42px logo + 12px*2 padding */
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 768px) {
+  .gk-header-spacer {
+    height: 58px; /* mobile: 38px logo + 10px*2 padding */
+  }
+}
+
+/* ── INNER LAYOUT ── */
+.gk-header-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* ── LOGO ── */
+.gk-header-logo img {
+  height: 42px;
+  display: block;
+}
+
+/* ── DESKTOP NAV: only at 1024px+ ── */
+.gk-header-nav {
+  display: none; /* hidden by default (mobile-first) */
+  gap: 28px;
+  margin-left: auto;
+}
+
+@media (min-width: 1024px) {
+  .gk-header-nav {
+    display: flex;
+  }
+}
+
+.gk-header-nav a {
+  text-decoration: none;
+  color: #8B1A1A;
+  font-weight: 600;
+  font-size: 15px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.gk-header-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #F97316;
+  transition: width 0.3s;
+}
+
+.gk-header-nav a:hover::after,
+.gk-header-nav a.gk-active::after {
+  width: 100%;
+}
+
+.gk-header-nav a:hover,
+.gk-header-nav a.gk-active {
+  color: #F97316;
+}
+
+/* ── RIGHT SIDE WRAPPER ── */
+.gk-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto; /* pushes to far right on mobile */
+}
+
+@media (min-width: 1024px) {
+  .gk-header-right {
+    margin-left: 24px; /* sits after nav on desktop */
+  }
+}
+
+/* ── USER ICON: only at 1024px+ ── */
+.gk-header-user {
+  display: none; /* hidden by default */
+  line-height: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (min-width: 1024px) {
+  .gk-header-user {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.gk-header-user svg {
+  width: 20px;
+  height: 20px;
+  fill: #8B1A1A;
+  display: block;
+}
+
+/* ── HAMBURGER: shows below 1024px (mobile + tablet) ── */
+.gk-header-menu-btn {
+  display: none; /* hidden by default */
+  flex-direction: column;
+  gap: 5px;
+  border: none;
+  background: none;
+  padding: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 1023px) {
+  .gk-header-menu-btn {
+    display: flex;
+  }
+}
+
+.gk-header-menu-btn span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #8B1A1A;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* ── MOBILE PADDING ADJUSTMENTS ── */
+@media (max-width: 768px) {
+  .gk-header-inner {
+    padding: 10px 16px;
+  }
+  .gk-header-logo img {
+    height: 38px;
+  }
+}
+
+/* ── OVERLAY: z-index 1001 (above header 1000) ── */
+.gk-header-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 1001;
+}
+
+.gk-header-overlay.active {
+  display: block;
+}
+
+/* ── DRAWER: z-index 1002 (above overlay 1001) ── */
+.gk-header-drawer {
+  position: fixed;
+  left: -100%;
+  top: 0;
+  width: 85%;
+  max-width: 320px;
+  height: 100%;
+  background: #FFF9F0;
+  padding: 20px 18px;
+  transition: left 0.3s ease;
+  z-index: 1002;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.gk-header-drawer.active {
+  left: 0;
+}
+
+/* ── DRAWER HEADER ROW ── */
+.gk-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.gk-drawer-header img {
+  height: 36px;
+}
+
+.gk-header-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(139,26,26,0.08);
+  border: none;
+  font-size: 20px;
+  color: #8B1A1A;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.gk-header-close:hover {
+  background: rgba(139,26,26,0.15);
+}
+
+/* ── MY ACCOUNT BLOCK IN DRAWER ── */
+.gk-header-account {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(139,26,26,0.07);
+  margin-bottom: 20px;
+  text-decoration: none;
+  color: #8B1A1A;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+
+.gk-header-account:hover {
+  background: rgba(139,26,26,0.13);
+}
+
+.gk-header-avatar {
+  width: 34px;
+  height: 34px;
+  background: #8B1A1A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gk-header-avatar svg {
+  width: 16px;
+  height: 16px;
+  fill: #fff;
+}
+
+/* ── DRAWER MENU LINKS ── */
+.gk-header-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gk-header-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #2A1B1B;
+  font-weight: 500;
+  font-size: 15px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  background: rgba(139,26,26,0.04);
+}
+
+.gk-header-menu a:hover {
+  background: rgba(249,115,22,0.1);
+  color: #F97316;
+  transform: translateX(3px);
+}
+
+.gk-header-menu a.gk-active {
+  background: rgba(249,115,22,0.15);
+  color: #F97316;
+  font-weight: 600;
+}
+
+/* ── MENU ICONS ── */
+.gk-menu-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* ── MOBILE DRAWER TWEAKS ── */
+@media (max-width: 768px) {
+  .gk-header-drawer {
+    width: 88%;
+    max-width: 300px;
+    padding: 16px;
+  }
+
+  .gk-drawer-header {
+    margin-bottom: 16px;
+  }
+
+  .gk-header-account {
+    padding: 10px;
+    margin-bottom: 16px;
+  }
+
+  .gk-header-menu a {
+    padding: 11px 12px;
+  }
+}
+
+/* =========================
+   GRAH KALYAN FOOTER
+========================= */
+
+.gk-footer {
+  background: #fdf7f0;
+  padding: 40px 20px 24px;
+  border-top: 1px solid #ead8c5;
+  font-family: 'Poppins', 'Outfit', sans-serif;
+  box-sizing: border-box;
+}
+
+.gk-footer-container {
+  max-width: 520px;
+  margin: auto;
+}
+
+/* ── TOP: LOGO + TAGLINE + BADGES ── */
+.gk-footer-top {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.gk-footer-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin: 0 auto 14px;
+  display: block;
+}
+
+.gk-footer-tagline {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #6d4b42;
+  margin: 0 0 16px;
+}
+
+.gk-footer-badges {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gk-footer-badges span {
+  background: #ffffff;
+  border: 1px solid #ead8c5;
+  border-radius: 30px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #7b1e18;
+}
+
+/* ── LINKS GRID ── */
+.gk-footer-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 30px;
+  margin-bottom: 32px;
+}
+
+.gk-footer-column h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #9b2d23;
+  margin: 0 0 14px;
+}
+
+.gk-footer-column a {
+  display: block;
+  text-decoration: none;
+  color: #5b1d18;
+  font-size: 14px;
+  margin-bottom: 10px;
+  transition: color 0.25s, transform 0.25s;
+}
+
+.gk-footer-column a:hover {
+  color: #d08a2d;
+  transform: translateX(3px);
+}
+
+/* ── SOCIAL ICONS ── */
+.gk-footer-socials {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.gk-footer-socials a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #d9b28c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7b1e18;
+  background: #fff;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+  flex-shrink: 0;
+}
+
+.gk-footer-socials a:hover {
+  background: #9b2d23;
+  color: #fff;
+  border-color: #9b2d23;
+  transform: translateY(-3px);
+}
+
+/* ── COPYRIGHT ── */
+.gk-footer-bottom {
+  border-top: 1px solid #ead8c5;
+  padding-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: #8a6b5d;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 480px) {
+  .gk-footer {
+    padding: 30px 16px 20px;
+  }
+
+  .gk-footer-logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .gk-footer-tagline {
+    font-size: 13px;
+  }
+
+  .gk-footer-links {
+    gap: 20px;
+  }
+
+  .gk-footer-column h4 {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .gk-footer-column a {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .gk-footer-socials {
+    gap: 10px;
+  }
+
+  .gk-footer-socials a {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+}
+
+/* ════════════════════════════════════════════════════
+   🔥 SERVICES SECTION — FORCE FULL WIDTH ON DESKTOP
+   Overrides Elementor's inner 1200px container cap
+   ════════════════════════════════════════════════════ */
+@media (min-width: 769px) {
+  /* The Elementor section wrapper: remove side padding so widget fills it */
+  #gk_services_section.elementor-section,
+  [data-id="gk_services_section"].elementor-section {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Kill the 1200px inner container cap Elementor injects */
+  #gk_services_section .elementor-container,
+  [data-id="gk_services_section"] .elementor-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* The column inside that section: no side padding */
+  #gk_services_section .elementor-column,
+  [data-id="gk_services_section"] .elementor-column {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* The widget wrapper itself: fill the full column */
+  #gk_services_section .elementor-widget-wrap,
+  [data-id="gk_services_section"] .elementor-widget-wrap {
+    padding: 0 !important;
+  }
+}

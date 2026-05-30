@@ -1,0 +1,33 @@
+{
+	"version": "0.4",
+	"title": "GK Services",
+	"type": "section",
+	"content": [
+		{
+			"id": "gk_services_section",
+			"elType": "section",
+			"settings": {
+				"structure": "10",
+				"content_width": { "unit": "px", "size": 1200, "sizes": [] },
+				"padding": { "unit": "px", "top": "90", "right": "0", "bottom": "90", "left": "0", "isLinked": false }
+			},
+			"elements": [
+				{
+					"id": "gk_services_column",
+					"elType": "column",
+					"settings": { "_column_size": 100 },
+					"elements": [
+						{
+							"id": "gk_services_html",
+							"elType": "widget",
+							"widgetType": "html",
+							"settings": {
+								"html": "<style>.gk-services-section { background-color: var(--clr-white); font-family: var(--font-sans); } .gk-services-title { text-align: center; font-size: 3.2rem; font-family: var(--font-serif); font-weight: 700; color: var(--clr-maroon); margin-bottom: 60px; letter-spacing: -0.5px; } .gk-services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px; max-width: 1200px; margin: 0 auto; } .gk-service-card { background: #FFF9F0; padding: 40px 30px; border-radius: 20px; border-top: 4px solid var(--clr-gold); position: relative; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; align-items: flex-start; } .gk-service-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08); } .gk-service-decor { position: absolute; top: 0; right: 0; width: 90px; height: 90px; background: var(--clr-white); border-bottom-left-radius: 90px; } .gk-service-icon { width: 65px; height: 65px; object-fit: contain; margin-bottom: 25px; position: relative; z-index: 2; } .gk-service-title { font-size: 1.8rem; font-family: var(--font-serif); margin-bottom: 12px; color: var(--clr-maroon); } .gk-service-desc { font-size: 1.05rem; color: var(--clr-text); margin-bottom: 25px; line-height: 1.6; flex-grow: 1; } .gk-service-link { color: var(--clr-orange); font-weight: 600; text-decoration: none; font-size: 1.05rem; letter-spacing: 0.5px; display: inline-flex; align-items: center; gap: 8px; transition: color 0.3s; } .gk-service-link:hover { color: var(--clr-maroon); }</style><section class=\"gk-services-section\"><h2 class=\"gk-services-title\">Our Services</h2><div class=\"gk-services-grid\"><div class=\"gk-service-card\"><div class=\"gk-service-decor\"></div><img class=\"gk-service-icon\" src=\"https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/kalasha.png\" alt=\"Online Pujas\"><h3 class=\"gk-service-title\">Online Pujas</h3><p class=\"gk-service-desc\">Book authentic pujas anytime and receive prasad at your home.</p><a href=\"#\" class=\"gk-service-link\">Book Now <i class=\"fas fa-arrow-right\"></i></a></div><div class=\"gk-service-card\"><div class=\"gk-service-decor\"></div><img class=\"gk-service-icon\" src=\"https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/pooja.png\" alt=\"Temple Chadhava\"><h3 class=\"gk-service-title\">Temple Chadhava</h3><p class=\"gk-service-desc\">Offer chadhava at sacred temples and receive divine blessings.</p><a href=\"#\" class=\"gk-service-link\">Offer Now <i class=\"fas fa-arrow-right\"></i></a></div><div class=\"gk-service-card\"><div class=\"gk-service-decor\"></div><img class=\"gk-service-icon\" src=\"https://cdn-icons-png.flaticon.com/512/263/263142.png\" alt=\"Offline Mandir Visit\"><h3 class=\"gk-service-title\">Offline Mandir Visit</h3><p class=\"gk-service-desc\">Book your physical temple visit with personalized rituals and guidance.</p><a href=\"#\" class=\"gk-service-link\">Contact Now <i class=\"fas fa-arrow-right\"></i></a></div></div></section>"
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,70 @@
+{
+	"version": "0.4",
+	"title": "GK Hero Slider",
+	"type": "section",
+	"content": [
+		{
+			"id": "gk_hero_section",
+			"elType": "section",
+			"settings": {
+				"structure": "10",
+				"content_width": { "unit": "px", "size": 1200, "sizes": [] },
+				"gap": "no"
+			},
+			"elements": [
+				{
+					"id": "gk_hero_column",
+					"elType": "column",
+					"settings": { "_column_size": 100 },
+					"elements": [
+						{
+							"id": "gk_hero_widget",
+							"elType": "widget",
+							"widgetType": "gk_final_hero_slider",
+							"settings": {
+								"slides_list": [
+									{
+										"slide_title": "Divine<br>Beginnings",
+										"slide_subtitle": "Invoke peace, prosperity, and auspicious energy into your new home with traditional Vedic rituals.",
+										"bg_img": { "url": "https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/vastu_shanti.png" },
+										"card_img": { "url": "https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/vastu_shanti.png" },
+										"card_label": "VASTU SHANTI",
+										"card_icon": "fas fa-map-marker-alt",
+										"button_link": { "url": "/vastu-shanti" }
+									},
+									{
+										"slide_title": "Ganesh<br>Sthapana",
+										"slide_subtitle": "Invoke the remover of obstacles for a blessed beginning to your new journey.",
+										"bg_img": { "url": "https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/ganesh_sthapana.png" },
+										"card_img": { "url": "https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/ganesh_sthapana.png" },
+										"card_label": "GANESH STHAPANA",
+										"card_icon": "fas fa-map-marker-alt",
+										"button_link": { "url": "/ganesh-sthapana" }
+									},
+									{
+										"slide_title": "Griha<br>Pravesh",
+										"slide_subtitle": "Step into your new life with eternal peace and divine grace filling every room.",
+										"bg_img": { "url": "https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/griha_pravesh.png" },
+										"card_img": { "url": "https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/griha_pravesh.png" },
+										"card_label": "GRIHA PRAVESH",
+										"card_icon": "fas fa-globe",
+										"button_link": { "url": "/griha-pravesh" }
+									},
+									{
+										"slide_title": "Satyanarayan<br>Katha",
+										"slide_subtitle": "Seek the absolute truth and abundant blessings for an upcoming milestone.",
+										"bg_img": { "url": "https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/satyanarayan.png" },
+										"card_img": { "url": "https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/satyanarayan.png" },
+										"card_label": "KATHA POOJA",
+										"card_icon": "fas fa-map-marker-alt",
+										"button_link": { "url": "/katha-pooja" }
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

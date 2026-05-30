@@ -1,0 +1,129 @@
+<!-- STICKY MOBILE BOOKING BAR -->
+
+<div class="gkx9-mobile-pooja-bar-wrap">
+
+    <div class="gkx9-mobile-pooja-bar">
+
+        <!-- LEFT INFO -->
+        <div class="gkx9-left-info">
+
+            <span class="gkx9-slot-label">
+                Limited Slots
+            </span>
+
+            <span class="gkx9-live-price">
+                ₹1,100
+            </span>
+
+        </div>
+
+        <!-- BUTTON -->
+        <button class="gkx9-book-btn">
+            BOOK PUJA 🙏
+        </button>
+
+    </div>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const stickyBtn =
+        document.querySelector('.gkx9-book-btn');
+
+    if(!stickyBtn) return;
+
+    stickyBtn.addEventListener('click', function(){
+
+        let productID = null;
+
+        /* METHOD 1 */
+
+        const addBtn =
+            document.querySelector('.single_add_to_cart_button');
+
+        if(addBtn){
+
+            productID = addBtn.value;
+        }
+
+        /* METHOD 2 */
+
+        if(!productID){
+
+            const bodyClasses =
+                document.body.className;
+
+            const match =
+                bodyClasses.match(/postid-(\d+)/);
+
+            if(match && match[1]){
+
+                productID = match[1];
+            }
+        }
+
+        if(!productID){
+
+            alert('Product ID not found');
+            return;
+        }
+
+        /* AJAX ADD TO CART */
+
+        fetch('/?wc-ajax=add_to_cart', {
+
+            method: 'POST',
+
+            credentials: 'same-origin',
+
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+
+            body:
+                'product_id=' + productID +
+                '&quantity=1'
+
+        })
+        .then(res => res.json())
+        .then(data => {
+
+            console.log('Added:', data);
+
+            /* REDIRECT */
+
+            window.location.href =
+                '/checkout-2-2/';
+
+        })
+        .catch(err => {
+
+            console.error(err);
+
+            alert('Failed to add product');
+
+        });
+
+    });
+
+    /* DYNAMIC PRICE */
+
+    const priceEl =
+        document.querySelector('.price .woocommerce-Price-amount') ||
+        document.querySelector('.woocommerce-Price-amount');
+
+    const stickyPrice =
+        document.querySelector('.gkx9-live-price');
+
+    if(priceEl && stickyPrice){
+
+        stickyPrice.innerText =
+            priceEl.innerText
+            .replace('.00','')
+            .replace('.0','');
+
+    }
+
+});
+</script>

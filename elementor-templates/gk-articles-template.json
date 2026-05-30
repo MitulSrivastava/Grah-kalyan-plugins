@@ -1,0 +1,33 @@
+{
+	"version": "0.4",
+	"title": "GK Articles",
+	"type": "section",
+	"content": [
+		{
+			"id": "gk_articles_section",
+			"elType": "section",
+			"settings": {
+				"structure": "10",
+				"content_width": { "unit": "px", "size": 1200, "sizes": [] },
+				"padding": { "unit": "px", "top": "100", "right": "0", "bottom": "100", "left": "0", "isLinked": false }
+			},
+			"elements": [
+				{
+					"id": "gk_articles_column",
+					"elType": "column",
+					"settings": { "_column_size": 100 },
+					"elements": [
+						{
+							"id": "gk_articles_html",
+							"elType": "widget",
+							"widgetType": "html",
+							"settings": {
+								"html": "<style>.gk-articles-section { padding: 100px 5%; background: radial-gradient(circle at top left, #FFF9F1, #FFFFFF); font-family: var(--font-sans); position: relative; border-top: 1px solid rgba(107, 19, 19, 0.05); } .gk-articles-header { text-align: center; margin-bottom: 70px; max-width: 1000px; margin-left: auto; margin-right: auto; } .gk-articles-title { font-family: var(--font-serif); font-size: 2.8rem; color: var(--clr-maroon); margin-bottom: 25px; line-height: 1.25; letter-spacing: -0.5px; } .gk-articles-subtitle { font-size: 1.15rem; color: var(--clr-text); line-height: 1.6; max-width: 800px; margin: 0 auto; } .gk-read-all { color: var(--clr-orange); font-weight: 700; text-decoration: none; margin-left: 10px; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.3s ease; } .gk-articles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; max-width: 1300px; margin: 0 auto; } .gk-article-card { background: var(--clr-white); border-radius: 24px; overflow: hidden; box-shadow: 0 15px 35px rgba(107, 19, 19, 0.05); transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); display: flex; flex-direction: column; height: 100%; } .gk-article-card:hover { transform: translateY(-12px); box-shadow: 0 30px 60px rgba(107, 19, 19, 0.12); } .gk-article-img-wrapper { height: 220px; background-color: var(--card-accent); display: flex; align-items: center; justify-content: center; padding: 0; overflow: hidden; position: relative; } .gk-article-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; } .gk-article-content { padding: 30px; flex-grow: 1; display: flex; flex-direction: column; } .gk-article-content h3 { font-family: var(--font-serif); font-size: 1.6rem; color: var(--clr-maroon); margin-bottom: 15px; font-weight: 700; } .gk-article-content p { font-size: 1rem; color: var(--clr-text); line-height: 1.6; margin-bottom: 25px; flex-grow: 1; } .gk-article-link { color: var(--clr-orange); font-weight: 700; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; display: inline-flex; align-items: center; }</style><section class=\"gk-articles-section\"><div class=\"gk-articles-header\"><h2 class=\"gk-articles-title\">Read interesting articles about upcoming fasts, festivals, and everything around Sanatan Dharma.</h2><p class=\"gk-articles-subtitle\">Read interesting articles about upcoming fasts, festivals, and everything around Sanatan Dharma. <a href=\"#\" class=\"gk-read-all\">Read All <i class=\"fas fa-arrow-right\"></i></a></p></div><div class=\"gk-articles-grid\"><div class=\"gk-article-card\" style=\"--card-accent: #FF9800;\"><div class=\"gk-article-img-wrapper\"><img src=\"https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/aarti_art.png\" alt=\"Aarti\"></div><div class=\"gk-article-content\"><h3>Aarti</h3><p>Find complete lyrics of all the famous Aartis and easily worship your beloved God.</p><a href=\"#\" class=\"gk-article-link\">Read All</a></div></div><div class=\"gk-article-card\" style=\"--card-accent: #795548;\"><div class=\"gk-article-img-wrapper\"><img src=\"https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/chalisa_art.png\" alt=\"Chalisa\"></div><div class=\"gk-article-content\"><h3>Chalisa</h3><p>You will get complete Chalisa of all the deities. Read Chalisa during the Pooja of your beloved deities and seek their grace.</p><a href=\"#\" class=\"gk-article-link\">Read All</a></div></div><div class=\"gk-article-card\" style=\"--card-accent: #2196F3;\"><div class=\"gk-article-img-wrapper\"><img src=\"https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/mantra_art.png\" alt=\"Mantra\"></div><div class=\"gk-article-content\"><h3>Mantra</h3><p>Here you will find all the powerful mantras for peace of mind. Chant these mantras and remove all the obstacles from life.</p><a href=\"#\" class=\"gk-article-link\">Read All</a></div></div><div class=\"gk-article-card\" style=\"--card-accent: #4CAF50;\"><div class=\"gk-article-img-wrapper\"><img src=\"https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/ayurveda_art.png\" alt=\"Ayurvedic & Home Remedies\"></div><div class=\"gk-article-content\"><h3>Ayurvedic & Home Remedies</h3><p>We have brought the precious knowledge of Ayurveda for you, these remedies will help you lead a healthy life.</p><a href=\"#\" class=\"gk-article-link\">Read All</a></div></div></div></section>"
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

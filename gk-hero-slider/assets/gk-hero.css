@@ -1,0 +1,445 @@
+/* ============================================================
+   GK Hero Slider — Elementor Widget Styles
+   Scoped entirely to .gkhs-* to avoid collisions with theme
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* ── CSS Variables ──────────────────────────────────────────── */
+.gkhs-hero-wrap {
+    --gkhs-maroon:  #6B1313;
+    --gkhs-orange:  #F97316;
+    --gkhs-gold:    #F4A623;
+    --gkhs-text:    #4A4A4A;
+    --gkhs-white:   #FFFFFF;
+    --gkhs-cream:   #FFF9F0;
+    --gkhs-serif:   'Playfair Display', serif;
+    --gkhs-sans:    'Outfit', sans-serif;
+}
+
+/* ── Full-width breakout: target Elementor widget wrapper + inner wrap ── */
+/* Elementor wraps widgets in .elementor-widget-{name}; we must break THAT out too */
+.elementor-widget-gkhs-hero-slider {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(-50vw + 50%) !important;
+    margin-right: calc(-50vw + 50%) !important;
+    position: relative !important;
+}
+
+.gkhs-hero-wrap {
+    position: relative;
+    width: 100% !important;   /* fills the widget wrapper which is already 100vw */
+    max-width: 100% !important;
+    height: 85vh;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    font-family: var(--gkhs-sans);
+}
+
+/* ── Background Layer ───────────────────────────────────────── */
+.gkhs-bg-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+    transition: background-image 1.2s ease-in-out;
+}
+
+/* Cream wash — left side text readability */
+.gkhs-bg-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(255, 249, 240, 0.95) 0%,
+        rgba(255, 249, 240, 0.70) 45%,
+        rgba(255, 249, 240, 0.00) 100%
+    );
+    z-index: 2;
+}
+
+/* Dark gradient at bottom for nav/arrows visibility */
+.gkhs-bg-layer::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 25%;
+    background: linear-gradient(to top, rgba(0,0,0,0.60), transparent);
+    z-index: 3;
+}
+
+/* ── Left Text Content ──────────────────────────────────────── */
+.gkhs-text-content {
+    position: relative;
+    z-index: 50;
+    width: 35%;
+    margin-left: 8%;
+}
+
+.gkhs-title {
+    font-family: var(--gkhs-serif) !important;
+    color: var(--gkhs-maroon) !important;
+    font-size: 5rem !important;
+    line-height: 1.08 !important;
+    margin-bottom: 25px !important;
+    letter-spacing: -1.5px !important;
+    font-weight: 700 !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.gkhs-subtitle {
+    color: var(--gkhs-text) !important;
+    font-size: 1.2rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 45px !important;
+    max-width: 90%;
+    font-family: var(--gkhs-sans) !important;
+    transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s;
+}
+
+.gkhs-btn {
+    display: inline-block;
+    background-color: var(--gkhs-orange);
+    color: var(--gkhs-white) !important;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: var(--gkhs-sans);
+    box-shadow: 0 10px 25px rgba(249, 115, 22, 0.40);
+    /* Include background-color in transition for smooth maroon switch */
+    transition: background-color 0.35s ease, transform 0.3s ease, box-shadow 0.3s ease, opacity 0.6s ease 0.2s;
+}
+
+.gkhs-btn:hover {
+    background-color: var(--gkhs-maroon); /* #6B1313 — Devotional Maroon from DESIGN.md */
+    color: var(--gkhs-white) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(107, 19, 19, 0.40);
+}
+
+/* ── Slide-in / Slide-out Transitions ───────────────────────── */
+.gkhs-text-content.gkhs-slide-out .gkhs-title,
+.gkhs-text-content.gkhs-slide-out .gkhs-subtitle,
+.gkhs-text-content.gkhs-slide-out .gkhs-btn {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.gkhs-text-content.gkhs-slide-in .gkhs-title,
+.gkhs-text-content.gkhs-slide-in .gkhs-subtitle,
+.gkhs-text-content.gkhs-slide-in .gkhs-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Cards Slider (Right) ───────────────────────────────────── */
+.gkhs-slider-container {
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55%;
+    z-index: 40;
+    overflow: visible;
+}
+
+.gkhs-cards-track {
+    display: flex;
+    gap: 25px;
+    transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform;
+}
+
+/* ── Individual Card ────────────────────────────────────────── */
+.gkhs-card {
+    width: 330px;
+    height: 500px;
+    border-radius: 24px;
+    background: var(--gkhs-white);
+    flex-shrink: 0;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.5s ease;
+}
+
+@media (hover: hover) {
+    .gkhs-card:hover {
+        transform: translateY(-10px);
+    }
+}
+
+.gkhs-card-img {
+    height: 82%;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-color: #f0e6d0; /* fallback */
+}
+
+.gkhs-card-info {
+    height: 18%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--gkhs-maroon);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: var(--gkhs-sans);
+}
+
+.gkhs-card-info i {
+    color: var(--gkhs-orange);
+    font-size: 1.1rem;
+}
+
+/* ── Bottom Bar ─────────────────────────────────────────────── */
+.gkhs-bottom-bar {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 50;
+    box-sizing: border-box;
+}
+
+.gkhs-socials {
+    display: flex;
+    gap: 20px;
+}
+
+.gkhs-socials a {
+    color: var(--gkhs-orange);
+    font-size: 1.3rem;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.gkhs-socials a:hover {
+    color: var(--gkhs-white);
+}
+
+.gkhs-controls {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.gkhs-pagination {
+    color: var(--gkhs-white);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    font-family: var(--gkhs-sans);
+}
+
+.gkhs-arrows {
+    display: flex;
+    gap: 15px;
+}
+
+.gkhs-arrows button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    color: var(--gkhs-white);
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.gkhs-arrows button:hover {
+    background: var(--gkhs-white);
+    color: #000;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1200px) {
+    .gkhs-text-content { width: 45%; }
+    .gkhs-title { font-size: 4.5rem !important; }
+    .gkhs-slider-container { width: 50%; }
+    .gkhs-card { width: 280px; height: 420px; }
+}
+
+/* ── Tablet ──────────────────────────────────────────────────── */
+@media (max-width: 992px) {
+    /* Hero becomes a stacked column on tablet/mobile */
+    .gkhs-hero-wrap {
+        flex-direction: column;
+        justify-content: flex-start;
+        height: auto !important;
+        min-height: 0 !important;
+        padding-bottom: 40px;
+        overflow: visible;
+    }
+
+    /* Bg layer becomes the whole column */
+    .gkhs-bg-layer {
+        position: absolute;
+        height: 100%;
+        min-height: 100%;
+    }
+
+    /* Left text block — full width, top of hero */
+    .gkhs-text-content {
+        position: relative;
+        width: 90%;
+        margin: 50px auto 30px;
+        text-align: center;
+        z-index: 50;
+    }
+
+    .gkhs-title    { font-size: 3.5rem !important; margin-bottom: 16px !important; }
+    .gkhs-subtitle { font-size: 1.05rem !important; margin: 0 auto 28px !important; }
+
+    /* Cards — Native scroll container on mobile */
+    .gkhs-slider-container {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        margin-bottom: 20px;
+        z-index: 40;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE */
+    }
+    .gkhs-slider-container::-webkit-scrollbar {
+        display: none; /* Chrome/Safari */
+    }
+
+    /* Track: disable JS transform, use padding and pseudo-element to center cards */
+    .gkhs-cards-track {
+        overflow: visible;
+        box-sizing: content-box;
+        transform: none !important;
+        transition: none !important;
+        /* Padding to center the first card */
+        padding-left: max(14vw, calc(50vw - 130px)) !important;
+        padding-right: 0 !important; /* Managed by ::after for better scroll compatibility */
+    }
+
+    /* Pseudo-element acts as a buffer to allow the last card to center */
+    .gkhs-cards-track::after {
+        content: '';
+        flex: 0 0 max(14vw, calc(50vw - 130px));
+        display: block;
+    }
+
+    .gkhs-card { 
+        width: 72vw; max-width: 260px; height: 360px; 
+        scroll-snap-align: center;
+    }
+
+    /* Bottom bar — stacked center */
+    .gkhs-bottom-bar {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        width: 100%;
+        padding: 0 5%;
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 15px;
+        box-sizing: border-box;
+    }
+}
+
+/* ── Mobile ──────────────────────────────────────────────────── */
+@media (max-width: 576px) {
+    .gkhs-hero-wrap { padding-bottom: 30px; }
+
+    .gkhs-text-content { margin: 40px auto 24px; width: 88%; }
+    .gkhs-title    { font-size: 2.8rem !important; letter-spacing: -1px !important; line-height: 1.1 !important; }
+    .gkhs-subtitle { font-size: 0.95rem !important; margin: 0 auto 22px !important; }
+    .gkhs-btn      { padding: 13px 26px; font-size: 0.88rem; }
+
+    .gkhs-slider-container { overflow-x: auto; }
+    .gkhs-cards-track {
+        /* Mobile padding for center: card width is min(70vw, 220px) */
+        padding-left: max(15vw, calc(50vw - 110px)) !important;
+        padding-right: 0 !important;
+    }
+    .gkhs-cards-track::after {
+        flex: 0 0 max(15vw, calc(50vw - 110px));
+    }
+    .gkhs-card         { width: 70vw; max-width: 220px; height: 310px; }
+    .gkhs-card-info    { font-size: 0.8rem; gap: 8px; }
+
+    /* Bottom bar — on mobile show ONLY socials, hide pagination & arrows */
+    .gkhs-bottom-bar {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 0 4%;
+    }
+
+    /* Hide the pagination counter and arrow buttons on mobile */
+    .gkhs-controls {
+        display: none !important;
+    }
+
+    .gkhs-socials a { font-size: 1.1rem; }
+
+    /* Swipe hint dots — small pill strip below the slider */
+    .gkhs-swipe-hint {
+        display: flex !important;
+    }
+}
+
+/* ── Swipe hint (mobile-only dot strip) ─────────────────────── */
+.gkhs-swipe-hint {
+    display: none; /* shown via media query above */
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 0 4px;
+    z-index: 50;
+    position: relative;
+}
+
+.gkhs-swipe-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(107, 19, 19, 0.25);
+    transition: background 0.3s, transform 0.3s;
+}
+
+.gkhs-swipe-dot.active {
+    background: #6B1313;
+    transform: scale(1.35);
+}

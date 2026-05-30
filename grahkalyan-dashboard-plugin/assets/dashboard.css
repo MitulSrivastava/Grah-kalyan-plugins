@@ -1,0 +1,616 @@
+/* ==========================================================================
+   GRAH KALYAN — PREMIUM DASHBOARD v1.0.6
+   Scoped to: body.woocommerce-account.logged-in
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --gk-maroon: #6B1313;
+    --gk-maroon-light: #8b1e1e;
+    --gk-gold: #F4A623;
+    --gk-cream: #FFF9F0;
+    --gk-surface: #fffaf5;
+    --gk-white: #FFFFFF;
+    --gk-dark: #2A1B1B;
+    --gk-text: #555;
+    --gk-border: #f0ebe5;
+    --gk-shadow-sm: 0 2px 8px rgba(42,27,27,0.04);
+    --gk-shadow-md: 0 8px 30px rgba(42,27,27,0.06);
+    --gk-shadow-lg: 0 15px 40px rgba(42,27,27,0.08);
+    --gk-radius: 16px;
+}
+
+/* ── PAGE BACKGROUND ── */
+body.woocommerce-account.logged-in,
+body.woocommerce-account.logged-in .site-content {
+    background: var(--gk-cream) !important;
+    font-family: 'Outfit', sans-serif;
+    color: var(--gk-dark);
+}
+
+/* ── CENTER ALIGN PAGE HEADING & SUBTITLE ── */
+body.woocommerce-account.logged-in .wp-block-heading,
+body.woocommerce-account.logged-in .entry-content > h2,
+body.woocommerce-account.logged-in .entry-content > p:not(.form-row),
+body.woocommerce-account.logged-in .entry-content > .wp-block-separator {
+    text-align: center !important;
+}
+
+/* ── BREAK FREE FROM THEME CONTAINER ── */
+body.woocommerce-account.logged-in .site-content .ast-container,
+body.woocommerce-account.logged-in .ast-article-single,
+body.woocommerce-account.logged-in .entry-content,
+body.woocommerce-account.logged-in .site-main {
+    max-width: 100% !important;
+    padding-left: 3% !important;
+    padding-right: 3% !important;
+    background: transparent !important;
+}
+
+/* ── SPIRITUAL USP ── */
+.gk-spiritual-usp {
+    width: 100%;
+    max-width: 1400px;
+    margin: 30px auto 0 auto;
+    padding: 0 20px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--gk-maroon);
+    letter-spacing: 0.3px;
+    opacity: 0.85;
+}
+
+/* ==========================================================================
+   MAIN LAYOUT — 25% sidebar / 75% content
+   ========================================================================== */
+body.woocommerce-account.logged-in .woocommerce {
+    display: flex !important;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+    max-width: 1400px;
+    margin: 30px auto 60px auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   LEFT SIDEBAR
+   ========================================================================== */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation {
+    flex: 0 0 260px;
+    width: 260px;
+    background: var(--gk-white);
+    border: none;
+    border-radius: var(--gk-radius);
+    box-shadow: var(--gk-shadow-md);
+    padding: 20px 16px;
+    margin: 0;
+    position: sticky;
+    top: 100px;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation li {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    list-style: none !important;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--gk-dark);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: none !important;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation li a:hover {
+    background: var(--gk-cream);
+    color: var(--gk-maroon);
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation li.is-active a {
+    background: var(--gk-maroon) !important;
+    color: var(--gk-white) !important;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(107, 19, 19, 0.25);
+}
+
+/* Logout */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation li.woocommerce-MyAccount-navigation-link--customer-logout {
+    margin-top: 12px !important;
+    border-top: 1px solid var(--gk-border) !important;
+    padding-top: 12px !important;
+}
+body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation li.woocommerce-MyAccount-navigation-link--customer-logout a {
+    color: #c0392b;
+}
+body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation li.woocommerce-MyAccount-navigation-link--customer-logout a:hover {
+    background: #fdf0ef;
+}
+
+/* Icons */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation li.woocommerce-MyAccount-navigation-link--dashboard a::before { content: "📊 "; }
+body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation li.woocommerce-MyAccount-navigation-link--orders a::before { content: "📿 "; }
+body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation li.woocommerce-MyAccount-navigation-link--edit-account a::before { content: "👤 "; }
+body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation li.woocommerce-MyAccount-navigation-link--customer-logout a::before { content: "🚪 "; }
+
+/* ==========================================================================
+   RIGHT CONTENT CARD
+   ========================================================================== */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content {
+    flex: 1;
+    min-width: 0;
+    background: var(--gk-white) !important;
+    padding: 40px !important;
+    border-radius: var(--gk-radius) !important;
+    box-shadow: var(--gk-shadow-md) !important;
+    border: none !important;
+}
+
+/* ── Kill ALL dotted/dashed borders inside content ── */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content mark,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .woocommerce-Price-amount {
+    background: none;
+}
+
+/* ── TYPOGRAPHY ── */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gk-maroon);
+    margin: 0 0 20px 0;
+    letter-spacing: 0.3px;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gk-dark);
+    margin: 30px 0 16px 0;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content p {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--gk-text);
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content a {
+    color: var(--gk-maroon);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content a:hover {
+    color: var(--gk-gold);
+}
+
+/* ── WOO NOTICES — remove ugly default styling ── */
+body.woocommerce-account.logged-in .woocommerce-message,
+body.woocommerce-account.logged-in .woocommerce-error,
+body.woocommerce-account.logged-in .woocommerce-info {
+    background: var(--gk-surface) !important;
+    border: none !important;
+    border-left: 3px solid var(--gk-gold) !important;
+    border-radius: 10px !important;
+    box-shadow: var(--gk-shadow-sm) !important;
+    padding: 16px 20px !important;
+    color: var(--gk-dark) !important;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    margin-bottom: 24px !important;
+}
+body.woocommerce-account.logged-in .woocommerce-message::before,
+body.woocommerce-account.logged-in .woocommerce-info::before {
+    color: var(--gk-gold) !important;
+}
+
+/* ==========================================================================
+   DASHBOARD WELCOME (the default dashboard tab)
+   ========================================================================== */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content > p {
+    background: var(--gk-surface);
+    padding: 24px;
+    border-radius: 12px;
+    border: none !important;
+    margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   BUTTONS — Premium pill style
+   ========================================================================== */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .button,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content button[type="submit"],
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content input[type="submit"],
+body.woocommerce-account.logged-in .woocommerce button.button {
+    display: inline-block;
+    background: var(--gk-maroon) !important;
+    color: var(--gk-white) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 13px 28px !important;
+    font-size: 14px !important;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(107, 19, 19, 0.2);
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .button:hover,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content button[type="submit"]:hover,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content input[type="submit"]:hover,
+body.woocommerce-account.logged-in .woocommerce button.button:hover {
+    background: var(--gk-maroon-light) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(107, 19, 19, 0.3);
+}
+
+/* Save button full width */
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm .woocommerce-Button {
+    width: 100% !important;
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* ==========================================================================
+   ORDERS / RITUALS — TABLE TO CARDS
+   ========================================================================== */
+body.woocommerce-account.logged-in .woocommerce-orders-table {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: 100%;
+}
+
+body.woocommerce-account.logged-in .woocommerce-orders-table thead {
+    display: none !important;
+}
+
+body.woocommerce-account.logged-in .woocommerce-orders-table tbody {
+    display: flex !important;
+    flex-direction: column;
+    gap: 20px;
+}
+
+body.woocommerce-account.logged-in .woocommerce-orders-table tbody tr {
+    display: flex !important;
+    flex-direction: column;
+    background: var(--gk-surface) !important;
+    border: none !important;
+    border-radius: 14px !important;
+    padding: 24px 28px !important;
+    box-shadow: var(--gk-shadow-sm);
+    transition: all 0.25s ease;
+}
+
+body.woocommerce-account.logged-in .woocommerce-orders-table tbody tr:hover {
+    box-shadow: var(--gk-shadow-md);
+    transform: translateY(-2px);
+}
+
+body.woocommerce-account.logged-in .woocommerce-orders-table td {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0 !important;
+    border: none !important;
+    background: transparent !important;
+    font-size: 14.5px;
+    color: var(--gk-dark);
+}
+
+body.woocommerce-account.logged-in .woocommerce-orders-table td::before {
+    content: attr(data-title);
+    font-weight: 600;
+    color: #999;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Order number = card title */
+body.woocommerce-account.logged-in .woocommerce-orders-table td.woocommerce-orders-table__cell-order-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px !important;
+    font-weight: 700;
+    padding-bottom: 14px !important;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--gk-border) !important;
+}
+body.woocommerce-account.logged-in .woocommerce-orders-table td.woocommerce-orders-table__cell-order-number::before {
+    display: none;
+}
+body.woocommerce-account.logged-in .woocommerce-orders-table td.woocommerce-orders-table__cell-order-number a {
+    color: var(--gk-maroon) !important;
+    text-decoration: none;
+}
+
+/* Actions row */
+body.woocommerce-account.logged-in .woocommerce-orders-table td.woocommerce-orders-table__cell-order-actions {
+    margin-top: 14px;
+    padding-top: 14px !important;
+    border-top: 1px solid var(--gk-border) !important;
+    justify-content: stretch;
+}
+body.woocommerce-account.logged-in .woocommerce-orders-table td.woocommerce-orders-table__cell-order-actions::before {
+    display: none;
+}
+body.woocommerce-account.logged-in .woocommerce-orders-table td.woocommerce-orders-table__cell-order-actions .button {
+    width: 100% !important;
+    text-align: center !important;
+    display: block !important;
+}
+
+/* ==========================================================================
+   ACCOUNT DETAILS FORM
+   ========================================================================== */
+/* Form row spacing */
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm .form-row,
+body.woocommerce-account.logged-in .woocommerce form.edit-account .form-row {
+    margin-bottom: 20px !important;
+    padding: 0 !important;
+}
+
+/* Side-by-side first/last name */
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm .form-row-first {
+    width: 48% !important;
+    float: left !important;
+    clear: left !important;
+}
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm .form-row-last {
+    width: 48% !important;
+    float: right !important;
+}
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm .form-row-wide {
+    width: 100% !important;
+    float: none !important;
+    clear: both !important;
+}
+
+/* Labels */
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    display: block;
+}
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm label .required {
+    color: var(--gk-maroon);
+}
+
+/* Inputs */
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm input[type="text"],
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm input[type="email"],
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm input[type="tel"],
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm input[type="password"],
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm select {
+    width: 100% !important;
+    padding: 14px 16px !important;
+    border: 1px solid #e8e3dd !important;
+    border-radius: 10px !important;
+    background: var(--gk-white) !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 15px !important;
+    color: var(--gk-dark) !important;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+    box-sizing: border-box !important;
+}
+
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm input:focus,
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm select:focus {
+    border-color: var(--gk-maroon) !important;
+    box-shadow: 0 0 0 3px rgba(107, 19, 19, 0.08) !important;
+    outline: none !important;
+}
+
+/* Small description text */
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm em {
+    font-size: 12px;
+    color: #aaa;
+    font-style: normal;
+    margin-top: 4px;
+    display: block;
+}
+
+/* Fieldset (password section) */
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm fieldset {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 40px 0 0 0 !important;
+    clear: both;
+}
+
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm fieldset legend {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gk-dark);
+    width: 100%;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--gk-border);
+    visibility: hidden;
+    position: relative;
+    height: auto;
+}
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm fieldset legend::after {
+    content: "🔒 Security";
+    visibility: visible;
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gk-dark);
+}
+
+/* Section Title: Personal Information */
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm > p.woocommerce-form-row:first-of-type::before {
+    content: "👤 Personal Information";
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gk-dark);
+    margin-bottom: 20px;
+    padding-bottom: 0;
+    border: none !important;
+    width: 100%;
+}
+
+/* Clearfix after floated rows */
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* ==========================================================================
+   NUCLEAR DOTTED/DASHED BORDER REMOVAL
+   ========================================================================== */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .form-row,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content p.form-row,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content p.woocommerce-form-row,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content fieldset,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .clear,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .woocommerce-address-fields,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .woocommerce-address-fields__field-wrapper,
+body.woocommerce-account.logged-in .woocommerce form p,
+body.woocommerce-account.logged-in .woocommerce form .form-row {
+    border: none !important;
+    border-style: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Also kill borders on woo form wrapper and inner divs */
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm,
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm > *,
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm .form-row > * {
+    border-style: none !important;
+}
+
+/* Re-apply only the intentional input borders */
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm input[type="text"],
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm input[type="email"],
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm input[type="tel"],
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm input[type="password"],
+body.woocommerce-account.logged-in .woocommerce-EditAccountForm select {
+    border: 1px solid #e8e3dd !important;
+    border-style: solid !important;
+}
+
+/* ==========================================================================
+   FULL WIDTH OVERRIDE — BREAK FREE FROM THEME
+   ========================================================================== */
+body.woocommerce-account.logged-in .site-content .ast-container,
+body.woocommerce-account.logged-in .ast-article-single,
+body.woocommerce-account.logged-in .entry-content,
+body.woocommerce-account.logged-in .site-main,
+body.woocommerce-account.logged-in #primary,
+body.woocommerce-account.logged-in .content-area {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE — STACKED: Heading → Nav → Content
+   ========================================================================== */
+@media (max-width: 768px) {
+    body.woocommerce-account.logged-in .woocommerce {
+        flex-direction: column !important;
+        gap: 20px;
+        margin: 20px auto 40px auto;
+        padding: 0 16px;
+        max-width: 100% !important;
+    }
+
+    body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation {
+        width: 100% !important;
+        flex: none !important;
+        position: static;
+        padding: 16px !important;
+    }
+
+    body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation ul {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 4px;
+    }
+
+    body.woocommerce-account.logged-in .woocommerce-MyAccount-navigation li a {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    body.woocommerce-account.logged-in .woocommerce-MyAccount-content {
+        padding: 24px 20px !important;
+        width: 100% !important;
+    }
+
+    /* Stack name fields */
+    body.woocommerce-account.logged-in .woocommerce-EditAccountForm .form-row-first,
+    body.woocommerce-account.logged-in .woocommerce-EditAccountForm .form-row-last {
+        width: 100% !important;
+        float: none !important;
+    }
+
+    .gk-spiritual-usp {
+        font-size: 16px;
+        margin-top: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    body.woocommerce-account.logged-in .woocommerce-MyAccount-content {
+        padding: 20px 14px !important;
+    }
+
+    body.woocommerce-account.logged-in .woocommerce-orders-table tbody tr {
+        padding: 16px 14px !important;
+    }
+}
+

@@ -1,0 +1,467 @@
+/* =============================================================
+   Grah Kalyan — Thank-you (Order Received) Skin
+   Per DESIGN.md brand kit
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Tiro+Devanagari+Hindi&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap');
+
+:root {
+    --gk-maroon:    #6B1313;
+    --gk-maroon-dk: #4e0e0e;
+    --gk-gold:      #F4A623;
+    --gk-orange:    #F97316;
+    --gk-cream:     #FFF9F0;
+    --gk-cream-2:   #FBEFD7;
+    --gk-white:     #FFFFFF;
+    --gk-text:      #2A1B1B;
+    --gk-muted:     #7A6457;
+    --gk-border:    rgba(107,19,19,0.10);
+    --gk-shadow:    0 4px 10px rgba(0,0,0,0.05);
+    --gk-shadow-lg: 0 10px 30px rgba(107,19,19,0.10);
+    --gk-r:         12px;
+    --gk-rL:        20px;
+    --gk-head:      'Playfair Display', Georgia, serif;
+    --gk-body:      'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Page reset */
+body.gk-ty-skin-active {
+    background: var(--gk-cream) !important;
+    color: var(--gk-text);
+    font-family: var(--gk-body);
+}
+body.gk-ty-skin-active #primary,
+body.gk-ty-skin-active .ast-container,
+body.gk-ty-skin-active .entry-content,
+body.gk-ty-skin-active .site-content {
+    background: var(--gk-cream) !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+body.gk-ty-skin-active .entry-header,
+body.gk-ty-skin-active .ast-archive-description,
+body.gk-ty-skin-active .woocommerce-breadcrumb,
+body.gk-ty-skin-active .page-title,
+body.gk-ty-skin-active h1.entry-title { display: none !important; }
+
+/* Hide WC's default thank-you markup — we render our own */
+body.gk-ty-skin-active .woocommerce-order > .woocommerce-notice,
+body.gk-ty-skin-active .woocommerce-order > .woocommerce-thankyou-order-received,
+body.gk-ty-skin-active .woocommerce-order-overview,
+body.gk-ty-skin-active .woocommerce-order-details,
+body.gk-ty-skin-active .woocommerce-customer-details {
+    display: none !important;
+}
+
+/* ── Shell ─────────────────────────────────────────────────── */
+.gk-ty-shell {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 18px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: var(--gk-body);
+    color: var(--gk-text);
+}
+
+/* ── Hero ──────────────────────────────────────────────────── */
+.gk-ty-hero {
+    position: relative;
+    background: linear-gradient(155deg, #6B1313 0%, #4e0e0e 60%, #2a0707 100%);
+    color: #fff;
+    border-radius: var(--gk-rL);
+    padding: 36px 28px 28px;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: var(--gk-shadow-lg);
+}
+.gk-ty-hero::before,
+.gk-ty-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.gk-ty-hero::before {
+    width: 280px; height: 280px;
+    top: -120px; right: -90px;
+    background: radial-gradient(circle, rgba(244,166,35,0.30) 0%, transparent 65%);
+}
+.gk-ty-hero::after {
+    width: 240px; height: 240px;
+    bottom: -100px; left: -70px;
+    background: radial-gradient(circle, rgba(249,115,22,0.22) 0%, transparent 65%);
+}
+.gk-ty-hero > * { position: relative; z-index: 1; }
+
+/* Sanskrit Om mark — large, soft glow. Uses a real Devanagari serif so
+   the glyph renders authentically (Playfair / Outfit fall back ugly). */
+.gk-ty-hero-om {
+    font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', 'Sanskrit Text', serif;
+    font-size: 72px;
+    line-height: 1;
+    font-weight: 400;
+    color: var(--gk-gold);
+    margin: 0 auto 10px;
+    text-shadow: 0 0 32px rgba(244,166,35,0.50);
+}
+
+.gk-ty-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--gk-body);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--gk-gold);
+    background: rgba(244,166,35,0.10);
+    border: 1px solid rgba(244,166,35,0.40);
+    padding: 6px 14px 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+.gk-ty-tag-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gk-gold);
+    box-shadow: 0 0 0 4px rgba(244,166,35,0.18);
+    display: inline-block;
+}
+
+.gk-ty-hero-title {
+    font-family: var(--gk-head) !important;
+    color: #fff !important;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.15;
+    letter-spacing: 0.2px;
+}
+.gk-ty-hero-greeting {
+    font-family: var(--gk-head) !important;
+    font-weight: 500;
+    font-size: 17px;
+    color: var(--gk-gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+.gk-ty-hero-name {
+    font-family: var(--gk-head) !important;
+    font-weight: 600;
+    font-size: 32px;
+    color: #fff;
+}
+
+/* Ornamental gold divider with a star in the middle */
+.gk-ty-hero-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--gk-gold);
+    margin: 16px auto 14px;
+    max-width: 240px;
+}
+.gk-ty-hero-divider span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(244,166,35,0.55), transparent);
+}
+.gk-ty-hero-divider svg {
+    width: 14px; height: 14px;
+    opacity: 0.85;
+}
+
+.gk-ty-hero-sub {
+    font-family: var(--gk-body);
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.82);
+    max-width: 480px;
+    margin: 0 auto 24px;
+}
+.gk-ty-hero-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(244,166,35,0.18);
+    border: 1px solid rgba(244,166,35,0.25);
+    border-radius: 14px;
+    overflow: hidden;
+    max-width: 520px;
+    margin: 0 auto;
+}
+.gk-ty-hero-meta-item {
+    background: rgba(0,0,0,0.18);
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.gk-ty-meta-label {
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: rgba(244,166,35,0.85);
+    font-weight: 500;
+}
+.gk-ty-meta-value {
+    font-family: var(--gk-head);
+    font-weight: 600;
+    font-size: 15px;
+    color: #fff;
+}
+.gk-ty-meta-value .woocommerce-Price-amount,
+.gk-ty-meta-value bdi { color: #fff !important; }
+.gk-ty-meta-total { color: var(--gk-gold) !important; }
+.gk-ty-meta-total .woocommerce-Price-amount,
+.gk-ty-meta-total bdi { color: var(--gk-gold) !important; }
+
+/* ── Cards ─────────────────────────────────────────────────── */
+.gk-ty-card {
+    background: var(--gk-white);
+    border: 1px solid var(--gk-border);
+    border-top: 2px solid var(--gk-gold);
+    border-radius: var(--gk-rL);
+    padding: 20px 22px;
+    box-shadow: var(--gk-shadow);
+}
+.gk-ty-card-head { margin-bottom: 14px; }
+.gk-ty-card-head h2 {
+    font-family: var(--gk-head) !important;
+    font-weight: 600;
+    font-size: 19px;
+    margin: 0;
+    color: var(--gk-maroon);
+    letter-spacing: 0.2px;
+}
+
+/* ── Pooja list ────────────────────────────────────────────── */
+.gk-ty-pooja-list {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.gk-ty-pooja-item {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #FFF4E5 0%, #FFEACC 100%);
+    border: 1px solid rgba(244,166,35,0.30);
+}
+.gk-ty-pooja-thumb {
+    width: 56px; height: 56px;
+    flex: 0 0 56px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(244,166,35,0.35);
+    display: flex; align-items: center; justify-content: center;
+}
+.gk-ty-pooja-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gk-ty-pooja-thumb--placeholder { color: var(--gk-gold); }
+.gk-ty-pooja-thumb--placeholder svg { width: 26px; height: 26px; }
+.gk-ty-pooja-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+.gk-ty-pooja-name {
+    font-family: var(--gk-head);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--gk-maroon);
+    line-height: 1.3;
+}
+.gk-ty-pooja-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--gk-muted);
+}
+.gk-ty-pooja-price {
+    font-family: var(--gk-head);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gk-maroon);
+}
+.gk-ty-pooja-price .woocommerce-Price-amount,
+.gk-ty-pooja-price bdi { color: var(--gk-maroon) !important; }
+
+/* ── Two-column grid ───────────────────────────────────────── */
+.gk-ty-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+@media (max-width: 640px) {
+    .gk-ty-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Devotee details DL ────────────────────────────────────── */
+.gk-ty-dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 16px;
+    font-size: 14px;
+}
+.gk-ty-dl dt {
+    color: var(--gk-muted);
+    font-weight: 500;
+    font-size: 12.5px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    align-self: center;
+}
+.gk-ty-dl dd {
+    margin: 0;
+    color: var(--gk-text);
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.gk-ty-sankalp {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, #FFF4E5 0%, #FFEACC 100%);
+    border-left: 3px solid var(--gk-gold);
+    border-radius: 12px;
+}
+.gk-ty-sankalp-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--gk-maroon);
+    margin-bottom: 4px;
+}
+.gk-ty-sankalp p {
+    margin: 0 !important;
+    font-family: var(--gk-head);
+    font-style: italic;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--gk-text);
+}
+
+/* ── Steps ─────────────────────────────────────────────────── */
+.gk-ty-steps {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    counter-reset: step;
+}
+.gk-ty-steps li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+.gk-ty-step-num {
+    flex: 0 0 28px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--gk-maroon);
+    color: var(--gk-gold);
+    font-family: var(--gk-head);
+    font-weight: 600;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 4px rgba(244,166,35,0.10);
+}
+.gk-ty-steps li > div { flex: 1; min-width: 0; }
+.gk-ty-steps strong {
+    display: block;
+    font-family: var(--gk-body);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--gk-text);
+    margin-bottom: 2px;
+}
+.gk-ty-steps p {
+    margin: 0 !important;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--gk-muted);
+}
+
+/* ── CTA row ───────────────────────────────────────────────── */
+.gk-ty-cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+@media (max-width: 480px) {
+    .gk-ty-cta-row { grid-template-columns: 1fr; }
+}
+.gk-ty-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 54px;
+    padding: 0 22px;
+    border-radius: 14px;
+    font-family: var(--gk-body);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none !important;
+    letter-spacing: 0.2px;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    cursor: pointer;
+}
+.gk-ty-cta svg { width: 18px; height: 18px; }
+.gk-ty-cta--primary {
+    background: linear-gradient(135deg, #25D366 0%, #1da851 100%);
+    color: #fff !important;
+    box-shadow: 0 8px 22px rgba(37,211,102,0.30);
+}
+.gk-ty-cta--primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(37,211,102,0.40);
+}
+.gk-ty-cta--ghost {
+    background: var(--gk-white);
+    color: var(--gk-maroon) !important;
+    border: 1.5px solid var(--gk-maroon);
+}
+.gk-ty-cta--ghost:hover {
+    background: var(--gk-maroon);
+    color: #fff !important;
+}
+
+/* ── Mobile tuning ─────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .gk-ty-shell { padding: 20px 14px 60px; gap: 14px; }
+    .gk-ty-hero { padding: 28px 18px 22px; }
+    .gk-ty-hero-om { font-size: 46px; }
+    .gk-ty-hero-greeting { font-size: 14.5px; letter-spacing: 1.2px; }
+    .gk-ty-hero-name { font-size: 24px; }
+    .gk-ty-hero-sub { font-size: 13.5px; }
+    .gk-ty-hero-meta { grid-template-columns: 1fr; }
+    .gk-ty-hero-meta-item { flex-direction: row; justify-content: space-between; padding: 10px 14px; }
+    .gk-ty-card { padding: 16px 16px; border-radius: 16px; }
+    .gk-ty-card-head h2 { font-size: 17px; }
+    .gk-ty-pooja-name { font-size: 14px; }
+}

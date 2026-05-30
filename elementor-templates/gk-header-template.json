@@ -1,0 +1,33 @@
+{
+	"version": "0.4",
+	"title": "GK Header",
+	"type": "section",
+	"content": [
+		{
+			"id": "gk_header_section",
+			"elType": "section",
+			"settings": {
+				"structure": "10",
+				"content_width": { "unit": "px", "size": 1200, "sizes": [] },
+				"gap": "no"
+			},
+			"elements": [
+				{
+					"id": "gk_header_column",
+					"elType": "column",
+					"settings": { "_column_size": 100 },
+					"elements": [
+						{
+							"id": "gk_header_html",
+							"elType": "widget",
+							"widgetType": "html",
+							"settings": {
+								"html": "<style>:root { --clr-maroon: #6B1313; --clr-orange: #F97316; --clr-text: #4A4A4A; --clr-white: #FFFFFF; --font-serif: 'Playfair Display', serif; --font-sans: 'Outfit', sans-serif; } .gk-header { position: relative; top: 0; left: 0; width: 100%; z-index: 1000; background: var(--clr-white); padding: 15px 5%; box-sizing: border-box; border-bottom: 1px solid rgba(0,0,0,0.05); box-shadow: 0 4px 20px rgba(0,0,0,0.02); font-family: var(--font-sans); } .gk-header-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; } .gk-header-logo { height: 65px; display: block; object-fit: contain; mix-blend-mode: multiply; } .gk-nav-links { display: flex; gap: 35px; align-items: center; } .gk-nav-links a { color: var(--clr-text); text-decoration: none; font-size: 1.05rem; font-weight: 500; transition: color 0.3s; } .gk-nav-links a:hover, .gk-nav-links a.active { color: var(--clr-orange); } @media (max-width: 992px) { .gk-nav-links { display: none; } }</style><header class=\"gk-header\"><div class=\"gk-header-container\"><a href=\"#\" class=\"gk-logo-link\"><img src=\"https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/logo-horizontal.png\" alt=\"Grah Kalyan Logo\" class=\"gk-header-logo\"></a><nav class=\"gk-nav-links\"><a href=\"#\" class=\"active\">Home</a><a href=\"#\">Puja</a><a href=\"#\">Chadhava</a><a href=\"#\">Astrology</a><a href=\"#\">Temples</a></nav></div></header>"
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,60 @@
+{
+	"version": "0.4",
+	"title": "GK How It Works",
+	"type": "section",
+	"content": [
+		{
+			"id": "gk_hiw_section",
+			"elType": "section",
+			"settings": {
+				"structure": "10",
+				"content_width": { "unit": "px", "size": 1200, "sizes": [] },
+				"padding": { "unit": "px", "top": "80", "right": "0", "bottom": "80", "left": "0", "isLinked": false }
+			},
+			"elements": [
+				{
+					"id": "gk_hiw_column",
+					"elType": "column",
+					"settings": { "_column_size": 100 },
+					"elements": [
+						{
+							"id": "gk_hiw_widget",
+							"elType": "widget",
+							"widgetType": "gk_how_it_works",
+							"settings": {
+								"title": "How It Works",
+								"subtitle": "Simple steps to book your divine ritual online",
+								"steps_list": [
+									{
+										"step_label": "1",
+										"step_title": "Choose Your Pooja",
+										"step_description": "Select from a wide range of authentic rituals that match your intention.",
+										"step_image": { "url": "https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/pooja-1.png" }
+									},
+									{
+										"step_label": "2",
+										"step_title": "Enter Your Details",
+										"step_description": "Provide name, gotra, and wishes for personalized rituals.",
+										"step_image": { "url": "https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/profile.png" }
+									},
+									{
+										"step_label": "3",
+										"step_title": "Pandit Performs Ritual",
+										"step_description": "Verified priests conduct pooja at the auspicious muhurat.",
+										"step_image": { "url": "https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/priest.png" }
+									},
+									{
+										"step_label": "4",
+										"step_title": "Receive Prasad",
+										"step_description": "Get prasad delivered along with ritual photos or video proof directly to your doorstep.",
+										"step_image": { "url": "https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/clapperboard.png" }
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

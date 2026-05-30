@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works - Grah Kalyan</title>
+    <!-- Fonts as per Design.md -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Brand Colors from Design.md */
+            --primary-maroon: #6B1313;
+            --sacred-gold: #F4A623;
+            --om-orange: #F97316;
+            --temple-cream: #FFF9F1; /* Soft cream background */
+            --purity-white: #FFFFFF;
+            --spirituality-dark: #2A1B1B;
+            --text-grey: #5A4A4A;
+            
+            --card-radius: 20px;
+            --card-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            --card-hover-shadow: 0 12px 20px rgba(107, 19, 19, 0.08);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--spirituality-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .how-it-works-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--purity-white);
+            padding-top: 20px;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0;
+            color: var(--spirituality-dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Subtle underline in Sacred Gold */
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--sacred-gold);
+        }
+
+        .steps-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            padding: 32px;
+            background: #ffffff;
+            border-radius: 32px;
+            border: 1px solid rgba(244, 166, 35, 0.2);
+            box-shadow: 0 20px 50px rgba(107, 19, 19, 0.08);
+            transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            transform: translateY(-5px);
+            margin-bottom: 32px;
+        }
+
+        .step-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 6px; height: 100%;
+            background: linear-gradient(to bottom, var(--sacred-gold), var(--primary-maroon));
+            transform: scaleY(1);
+            transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+            transform-origin: top;
+        }
+
+        .step-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 40px 80px rgba(107, 19, 19, 0.12);
+            border-color: var(--sacred-gold);
+            background: #fffcf9;
+        }
+
+        .step-thumbnail {
+            flex-shrink: 0;
+            width: 140px;
+            height: 140px;
+            position: relative;
+            margin-right: 40px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .step-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+            transform: scale(1.05);
+        }
+
+        .step-item:hover .step-thumbnail img {
+            transform: scale(1.15) rotate(1deg);
+        }
+
+        .step-content {
+            padding-right: 20px;
+        }
+
+        .step-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: var(--primary-maroon);
+        }
+
+        .step-content p {
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--text-grey);
+            max-width: 800px;
+        }
+
+        @media (max-width: 640px) {
+            .step-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 24px 16px;
+            }
+
+            .step-thumbnail {
+                margin-right: 0;
+                margin-bottom: 20px;
+                width: 120px;
+                height: 120px;
+            }
+
+            .step-content {
+                padding-right: 0;
+            }
+
+            .step-content h3 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="how-it-works-container">
+        <header class="section-header">
+            <h2>How it works?</h2>
+        </header>
+
+        <main class="steps-stack">
+            <!-- Step 1 -->
+            <section class="step-item">
+                <div class="step-thumbnail">
+                    <img src="assets/images/temple_puja_step1.png" alt="Ancient Temple">
+                </div>
+                <article class="step-content">
+                    <h3>1. Choose Your Puja</h3>
+                    <p>Select the puja you wish to perform and seek divine blessings. Every Puja consists of Vedic Name chant, Mantras, Aarti, Bhog as applicable, and took ~2 hours.</p>
+                </article>
+            </section>
+
+            <!-- Step 2 -->
+            <section class="step-item">
+                <div class="step-thumbnail">
+                    <img src="assets/images/dakshina_thali_step2.png" alt="Offering Dakshina">
+                </div>
+                <article class="step-content">
+                    <h3>2. Offer Dakshina and Sankalp</h3>
+                    <p>Offer Dakshina, Bhog/Seva, and share your sankalp with name and gotra.</p>
+                </article>
+            </section>
+
+            <!-- Step 3 -->
+            <section class="step-item">
+                <div class="step-thumbnail">
+                    <img src="assets/images/priest_puja_step3.png" alt="Priest Performing Puja">
+                </div>
+                <article class="step-content">
+                    <h3>3. Receive Blessings & Puja Video</h3>
+                    <p>Pandit Ji performs the sacred puja in your name and gotra, and shares a video of the ceremony as a divine blessing.</p>
+                </article>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

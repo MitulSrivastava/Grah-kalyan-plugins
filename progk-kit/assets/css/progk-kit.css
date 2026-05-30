@@ -1,0 +1,164 @@
+/* =========================================================
+   ProgK Kit — Shared Design Tokens & Utility Styles
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* ----- Design Tokens ----- */
+:root {
+	--progk-maroon:     #6B1313;
+	--progk-orange:     #F97316;
+	--progk-gold:       #F4A623;
+	--progk-cream:      #FFF9F0;
+	--progk-text:       #4A4A4A;
+	--progk-white:      #FFFFFF;
+	--progk-font-serif: 'Playfair Display', Georgia, serif;
+	--progk-font-sans:  'Outfit', system-ui, sans-serif;
+
+	/* Mobile spacing system */
+	--progk-section-pad-mobile: 20px 16px;
+	--progk-card-gap-mobile:    14px;
+	--progk-btn-height:         48px;
+	--progk-radius-card:        20px;
+	--progk-radius-btn:         50px;
+}
+
+/* ----- Reset baseline ----- */
+.progk-widget * {
+	box-sizing: border-box;
+}
+.progk-widget {
+	font-family: var(--progk-font-sans);
+	color: var(--progk-text);
+	line-height: 1.5;
+}
+
+/* ----- Shared Button ----- */
+.progk-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	background-color: var(--progk-orange);
+	color: var(--progk-white);
+	padding: 0 28px;
+	min-height: var(--progk-btn-height);
+	border-radius: var(--progk-radius-btn);
+	font-weight: 600;
+	font-size: 0.95rem;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	text-decoration: none;
+	border: none;
+	cursor: pointer;
+	box-shadow: 0 8px 20px rgba(249, 115, 22, 0.30);
+	transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.progk-btn:hover {
+	background-color: var(--progk-maroon);
+	transform: translateY(-3px);
+	box-shadow: 0 14px 30px rgba(107, 19, 19, 0.30);
+	color: var(--progk-white);
+}
+.progk-btn:active {
+	transform: scale(0.97);
+}
+
+/* ----- Section Divider ----- */
+.progk-divider {
+	width: 70px;
+	height: 4px;
+	background: var(--progk-orange);
+	border-radius: 2px;
+	margin: 0 auto 50px;
+}
+
+/* ----- Section Title ----- */
+.progk-section-title {
+	font-family: var(--progk-font-serif);
+	font-size: 2.8rem;
+	color: var(--progk-maroon);
+	font-weight: 700;
+	letter-spacing: -0.5px;
+	line-height: 1.2;
+	margin: 0;
+}
+
+/* ----- Generic Card ----- */
+.progk-card {
+	background: var(--progk-cream);
+	border-radius: var(--progk-radius-card);
+	border-top: 4px solid var(--progk-gold);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	overflow: hidden;
+}
+.progk-card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 20px 45px rgba(107, 19, 19, 0.09);
+}
+
+/* ----- Trust Badge Strip ----- */
+.progk-trust-strip {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	margin: 28px 0;
+}
+.progk-trust-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.92rem;
+	font-weight: 600;
+	color: var(--progk-maroon);
+	background: rgba(107, 19, 19, 0.06);
+	padding: 8px 16px;
+	border-radius: 50px;
+	white-space: nowrap;
+}
+.progk-trust-item .progk-trust-icon {
+	font-size: 1rem;
+}
+
+/* ----- Fade-in Animation ----- */
+@keyframes progkFadeUp {
+	from { opacity: 0; transform: translateY(24px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+.progk-fade-in {
+	animation: progkFadeUp 0.65s ease-out both;
+}
+.progk-fade-in-delay-1 { animation-delay: 0.1s; }
+.progk-fade-in-delay-2 { animation-delay: 0.2s; }
+.progk-fade-in-delay-3 { animation-delay: 0.3s; }
+
+/* ----- Horizontal Scroll Container ----- */
+.progk-hscroll {
+	display: flex;
+	gap: var(--progk-card-gap-mobile);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	-webkit-overflow-scrolling: touch;
+	padding-bottom: 16px;
+	scrollbar-width: none;
+}
+.progk-hscroll::-webkit-scrollbar { display: none; }
+.progk-hscroll > * {
+	scroll-snap-align: start;
+	flex-shrink: 0;
+}
+
+/* =========================================================
+   Responsive — global overrides at section level
+   ========================================================= */
+@media (max-width: 768px) {
+	.progk-section-title {
+		font-size: 2rem;
+	}
+}
+@media (max-width: 480px) {
+	.progk-section-title {
+		font-size: 1.75rem;
+	}
+}

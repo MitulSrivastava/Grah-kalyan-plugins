@@ -1,0 +1,33 @@
+{
+	"version": "0.4",
+	"title": "GK Footer",
+	"type": "section",
+	"content": [
+		{
+			"id": "gk_footer_section",
+			"elType": "section",
+			"settings": {
+				"structure": "10",
+				"content_width": { "unit": "px", "size": 1200, "sizes": [] },
+				"padding": { "unit": "px", "top": "80", "right": "0", "bottom": "40", "left": "0", "isLinked": false }
+			},
+			"elements": [
+				{
+					"id": "gk_footer_column",
+					"elType": "column",
+					"settings": { "_column_size": 100 },
+					"elements": [
+						{
+							"id": "gk_footer_html",
+							"elType": "widget",
+							"widgetType": "html",
+							"settings": {
+								"html": "<style>.gk-footer-section { background-color: var(--clr-maroon); color: rgba(255, 249, 240, 0.8); padding: 80px 5% 40px; font-family: var(--font-sans); } .gk-footer-main { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 60px; } .gk-footer-col { display: flex; flex-direction: column; } .gk-footer-logo-img { max-width: 180px; margin-bottom: 25px; display: block; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 2px solid rgba(255, 249, 240, 0.15); } .gk-footer-desc { line-height: 1.8; font-size: 1rem; opacity: 0.85; margin: 0; } .gk-footer-col h4 { color: #FFF9F0; font-family: var(--font-serif); font-size: 1.3rem; margin-top: 0; margin-bottom: 25px; border-bottom: 2px solid var(--clr-orange); display: inline-block; padding-bottom: 5px; } .gk-footer-col a { color: rgba(255, 249, 240, 0.8); text-decoration: none; margin-bottom: 15px; transition: color 0.3s; } .gk-footer-col a:hover { color: var(--clr-orange); } .gk-footer-addr { display: flex; flex-direction: column; gap: 15px; } .gk-footer-addr p { margin: 0; display: flex; gap: 12px; line-height: 1.6; font-size: 1rem; } .gk-footer-socials { display: flex; gap: 15px; margin-top: 20px; } .gk-footer-socials a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 249, 240, 0.1); color: #FFF9F0; transition: background 0.3s; } .gk-footer-socials a:hover { background: var(--clr-orange); } .gk-footer-legal { border-top: 1px solid rgba(255, 249, 240, 0.1); padding-top: 30px; text-align: center; font-size: 0.95rem; }</style><footer class=\"gk-footer-section\"><div class=\"gk-footer-main\"><div class=\"gk-footer-col\"><img src=\"https://lightgoldenrodyellow-tarsier-768722.hostingersite.com/wp-content/uploads/2026/01/logo-stacked.png\" alt=\"Grah Kalyan Logo\" class=\"gk-footer-logo-img\"><p class=\"gk-footer-desc\">Bringing the divine to your doorstep. Authentic Vedic rituals, verified pandits, and seamless online booking.</p></div><div class=\"gk-footer-col\"><h4>Company</h4><a href=\"#\">About Us</a><a href=\"#\">Contact Us</a><a href=\"#\">Latest Poojas</a><a href=\"#\">Temples</a></div><div class=\"gk-footer-col\"><h4>Our Services</h4><a href=\"#\">Puja</a><a href=\"#\">Chadhava</a><a href=\"#\">Astrology</a><a href=\"#\">Panchang</a></div><div class=\"gk-footer-col\"><h4>Our Address</h4><div class=\"gk-footer-addr\"><p><i class=\"fas fa-map-marker-alt\"></i> Firstprinciple GrahKalyan Pvt. Ltd. 10th Floor, Devika Tower, Nehru Place, New Delhi - 110019</p><div class=\"gk-footer-socials\"><a href=\"#\"><i class=\"fab fa-youtube\"></i></a><a href=\"#\"><i class=\"fab fa-instagram\"></i></a><a href=\"#\"><i class=\"fab fa-linkedin-in\"></i></a><a href=\"#\"><i class=\"fab fa-whatsapp\"></i></a><a href=\"#\"><i class=\"fab fa-facebook-f\"></i></a></div></div></div></div><div class=\"gk-footer-legal\"><p>&copy; 2026 GrahKalyan, Inc. All rights reserved.</p></div></footer>"
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

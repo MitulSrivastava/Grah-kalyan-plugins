@@ -1,0 +1,55 @@
+.gk-faq-repeater-wrapper {
+    padding: 10px 20px 20px;
+    border-top: 1px solid #eee;
+}
+
+#gk-faq-items-list {
+    margin: 0 0 15px 0;
+}
+
+.gk-faq-item {
+    display: flex;
+    align-items: flex-start;
+    background: #f9f9f9;
+    border: 1px solid #dfdfdf;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+.gk-faq-item.ui-sortable-helper {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.gk-faq-drag-handle {
+    cursor: grab;
+    padding: 5px 10px 5px 5px;
+    color: #999;
+    font-size: 18px;
+    user-select: none;
+}
+
+.gk-faq-inputs {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-right: 10px;
+}
+
+.gk-faq-q-input {
+    width: 100%;
+    font-weight: bold;
+}
+
+.gk-faq-inputs textarea {
+    width: 100%;
+}
+
+.gk-faq-remove-btn {
+    color: #a00 !important;
+    border-color: #fcc !important;
+}
+.gk-faq-remove-btn:hover {
+    background: #fee !important;
+}

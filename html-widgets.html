@@ -1,0 +1,299 @@
+<!-- ============================================================
+     WIDGET 1: TRUST STRIP (paste between Hero and Services)
+     Add this as a "Custom HTML" Elementor widget
+     ============================================================ -->
+<div class="gk-trust-band">
+  <div class="gk-trust-band-inner">
+    <span class="gk-trust-stat">⭐ 4.8 Rating</span>
+    <span class="gk-trust-sep">•</span>
+    <span class="gk-trust-stat">👥 10,000+ Bookings</span>
+    <span class="gk-trust-sep">•</span>
+    <span class="gk-trust-stat">🛕 500+ Verified Pandits</span>
+    <span class="gk-trust-sep">•</span>
+    <span class="gk-trust-stat">🌍 Pan India Delivery</span>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     WIDGET 2: CATEGORY SCROLL STRIP (paste below Trust Strip)
+     Swap hrefs with your actual category URLs
+     ============================================================ -->
+<div class="gk-cat-strip">
+  <div class="gk-cat-strip-inner">
+    <a href="#" class="gk-cat-pill orange">🔥 All</a>
+    <a href="/listing-category/pooja/" class="gk-cat-pill">🪔 Online Pooja</a>
+    <a href="/listing-category/chadava/" class="gk-cat-pill">🛕 Temple Chadhava</a>
+    <a href="/astrology/" class="gk-cat-pill">🔭 Astrology</a>
+    <a href="/panchang/" class="gk-cat-pill">📅 Panchang</a>
+    <a href="/blog/" class="gk-cat-pill">📖 Articles</a>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     WIDGET 3: STATS COUNTER STRIP (paste between any 2 sections)
+     This breaks up the "all cards" monotony with a bold maroon band
+     ============================================================ -->
+<div class="gk-stats-strip">
+  <div class="gk-stats-inner">
+    <div class="gk-stat-item">
+      <p class="gk-stat-number">10,000+</p>
+      <p class="gk-stat-label">Bookings Completed</p>
+    </div>
+    <div class="gk-stat-item">
+      <p class="gk-stat-number">500+</p>
+      <p class="gk-stat-label">Verified Pandits</p>
+    </div>
+    <div class="gk-stat-item">
+      <p class="gk-stat-number">4.8 ⭐</p>
+      <p class="gk-stat-label">Average Rating</p>
+    </div>
+    <div class="gk-stat-item">
+      <p class="gk-stat-number">50+</p>
+      <p class="gk-stat-label">Sacred Temples</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     WIDGET 4: "AS SEEN IN" / MEDIA SECTION
+     Paste after Testimonials section
+     Replace src with your actual media logos
+     ============================================================ -->
+<div class="gk-media-section">
+  <h2 class="gk-media-title">Trusted &amp; Featured In</h2>
+  <div class="gk-media-logos">
+    <!-- Replace these with real logos. Use grayscale PNGs for clean look. -->
+    <img class="gk-media-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Times_Of_India_logo.svg/600px-Times_Of_India_logo.svg.png" alt="Times of India">
+    <img class="gk-media-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/NDTV_logo_%282023%29.svg/600px-NDTV_logo_%282023%29.svg.png" alt="NDTV">
+    <img class="gk-media-logo" src="https://upload.wikimedia.org/wikipedia/en/thumb/5/5f/India_TV_logo.svg/600px-India_TV_logo.svg.png" alt="India TV">
+    <img class="gk-media-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/AAJTAK_LOGO.svg/600px-AAJTAK_LOGO.svg.png" alt="Aaj Tak">
+  </div>
+</div>
+
+
+<!-- ============================================================
+     WIDGET 5: SCROLL-ANIMATION SCRIPT
+     Paste this as a "Custom HTML" widget at the very BOTTOM of the page
+     (before the footer widget)
+     This makes all .gk-fade-up elements animate as user scrolls
+     ============================================================ -->
+<script>
+(function(){
+  /* Fade-up scroll animation */
+  var els = document.querySelectorAll('.gk-fade-up');
+  if (!els.length) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in-view');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.12});
+  els.forEach(function(el){ io.observe(el); });
+
+  /* Category strip active state */
+  document.querySelectorAll('.gk-cat-pill').forEach(function(pill){
+    pill.addEventListener('click', function(){
+      document.querySelectorAll('.gk-cat-pill').forEach(function(p){ p.classList.remove('active','orange'); });
+      this.classList.add('active');
+    });
+  });
+})();
+</script>
+
+
+<!-- ============================================================
+     WIDGET 6: HOW IT WORKS (Timeline App Style)
+     Paste this into a Custom HTML Elementor widget
+     ============================================================ -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+.gk-hiw-custom-section-new {
+    font-family: 'Outfit', sans-serif;
+    padding: 70px 20px;
+    background-color: #FFFFFF;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gk-hiw-custom-section-new h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #6B1313; /* Brand Devotional Maroon */
+    margin-bottom: 60px;
+    font-family: 'Playfair Display', serif; /* Brand Serif Heading */
+}
+
+.gk-hiw-timeline {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.gk-hiw-step {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 15px;
+}
+
+/* Desktop Connector Line */
+.gk-hiw-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    height: 2px;
+    background-color: #F97316; /* Brand orange line */
+    top: 39px; /* Center of 80px icon */
+    left: 50%;
+    width: 100%;
+    z-index: 1;
+}
+
+.gk-hiw-icon-container {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #FFF9F0; /* Brighter cream background */
+    border: 3px solid #F97316; /* Brand orange border */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.15);
+}
+
+/* Original image colors preserved */
+.gk-hiw-icon-container img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+}
+
+.gk-hiw-content h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #6B1313; /* Brand deep maroon/red for headings */
+    margin: 0 0 10px 0;
+}
+
+.gk-hiw-content p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #4A4A4A;
+    margin: 0;
+}
+
+/* Tablet / Mobile View (Vertical Timeline) */
+@media (max-width: 900px) {
+    .gk-hiw-custom-section-new {
+        padding: 50px 16px;
+    }
+    
+    .gk-hiw-custom-section-new h2 {
+        font-size: 1.8rem;
+        margin-bottom: 40px;
+    }
+
+    .gk-hiw-timeline {
+        flex-direction: column;
+        align-items: flex-start;
+        max-width: 500px;
+        margin: 0 auto;
+        padding-left: 10px;
+    }
+
+    .gk-hiw-step {
+        flex-direction: row;
+        text-align: left;
+        width: 100%;
+        margin-bottom: 40px;
+        padding: 0;
+    }
+
+    .gk-hiw-step:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Mobile Connector Line: Dynamic height reaching the next step */
+    .gk-hiw-step:not(:last-child)::after {
+        width: 2px;
+        height: calc(100% - 40px); /* 100% total height - 80px icon + 40px margin */
+        top: 80px;
+        left: 39px;
+    }
+
+    .gk-hiw-icon-container {
+        margin-bottom: 0;
+        margin-right: 24px;
+        flex-shrink: 0;
+    }
+    
+    .gk-hiw-content h3 {
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+    }
+    
+    .gk-hiw-content p {
+        font-size: 0.88rem;
+    }
+}
+</style>
+
+<div class="gk-hiw-custom-section-new">
+    <h2>How it works?</h2>
+    
+    <div class="gk-hiw-timeline">
+        
+        <div class="gk-hiw-step">
+            <div class="gk-hiw-icon-container">
+                <img src="https://grahkalyan.com/wp-content/uploads/2026/04/pooja-2.png" alt="Offerings">
+            </div>
+            <div class="gk-hiw-content">
+                <h3>Offerings</h3>
+                <p>Claim your blessing package and choose your Chadhava options</p>
+            </div>
+        </div>
+
+        <div class="gk-hiw-step">
+            <div class="gk-hiw-icon-container">
+                <img src="https://grahkalyan.com/wp-content/uploads/2026/04/online-survey.png" alt="Details">
+            </div>
+            <div class="gk-hiw-content">
+                <h3>Details</h3>
+                <p>Fill name and gotra and pay dakshina</p>
+            </div>
+        </div>
+
+        <div class="gk-hiw-step">
+            <div class="gk-hiw-icon-container">
+                <img src="https://grahkalyan.com/wp-content/uploads/2026/04/priest-1.png" alt="Vidhi">
+            </div>
+            <div class="gk-hiw-content">
+                <h3>Vidhi</h3>
+                <p>Pandit ji will offer the chadhawa on the said date</p>
+            </div>
+        </div>
+
+        <div class="gk-hiw-step">
+            <div class="gk-hiw-icon-container">
+                <img src="https://grahkalyan.com/wp-content/uploads/2026/04/clapperboard-1.png" alt="Blessings">
+            </div>
+            <div class="gk-hiw-content">
+                <h3>Blessings</h3>
+                <p>Receive Video on Whatsapp in 2-3 days</p>
+            </div>
+        </div>
+
+    </div>
+</div>
