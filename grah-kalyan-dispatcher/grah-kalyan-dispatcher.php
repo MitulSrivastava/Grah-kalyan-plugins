@@ -3,7 +3,7 @@
  * Plugin Name: Grah Kalyan Dispatcher
  * Plugin URI: https://grahkalyan.com
  * Description: Full Pandit dispatch system — assignment, dashboard, proof workflow, admin workload view.
- * Version: 6.0.0
+ * Version: 6.1.0
  * Author: Grah Kalyan
  * Text Domain: grah-kalyan-dispatcher
  */
@@ -58,7 +58,10 @@ class Grah_Kalyan_Dispatcher {
 
         // ── Custom order actions in WC order dropdown ────────────────────────
         add_filter( 'woocommerce_order_actions',        [ $this, 'add_custom_order_actions' ] );
-        add_action( 'woocommerce_order_action_gk_mark_proof_sent', [ $this, 'order_action_mark_proof_sent' ] );
+        add_action( 'woocommerce_order_action_gk_mark_proof_sent',    [ $this, 'order_action_mark_proof_sent' ] );
+        add_action( 'woocommerce_order_action_gk_video_shared',       [ $this, 'order_action_video_shared' ] );
+        add_action( 'woocommerce_order_action_gk_prasad_dispatched',  [ $this, 'order_action_prasad_dispatched' ] );
+        add_action( 'woocommerce_order_action_gk_prasad_delivered',   [ $this, 'order_action_prasad_delivered' ] );
 
         // ── Admin workload page ──────────────────────────────────────────────
         add_action( 'admin_menu', [ $this, 'register_admin_workload_page' ] );
@@ -381,6 +384,11 @@ class Grah_Kalyan_Dispatcher {
             $actions['gk_mark_proof_sent'] = '✅ GK: Mark Proof Sent to Customer';
         }
 
+        // ── Communication actions — always visible ─────────────────────────────
+        $actions['gk_video_shared']      = '📹 GK: Video Shared via WhatsApp';
+        $actions['gk_prasad_dispatched'] = '📦 GK: Prasad Box Dispatched';
+        $actions['gk_prasad_delivered']  = '🎁 GK: Prasad Box Delivered';
+
         return $actions;
     }
 
@@ -391,6 +399,112 @@ class Grah_Kalyan_Dispatcher {
         $order->update_status( 'completed', 'Order completed after proof delivery.' );
         $order->save();
         do_action( 'gk_proof_received', $order );
+    }
+
+    // =========================================================================
+    // CUSTOM ORDER ACTIONS — COMMUNICATION (Video / Prasad)
+    // =========================================================================
+
+    /**
+     * Admin triggered: Video has been shared with customer via WhatsApp.
+     * Adds a customer-visible note (triggers WC customer note email) + sends admin copy.
+     */
+    public function order_action_video_shared( WC_Order $order ) {
+        $msg = '📹 Your pooja video has been shared with you via WhatsApp. Please check your WhatsApp messages. 🙏 — Team Grah Kalyan';
+        $order->add_order_note( $msg, 1 ); // 1 = customer-visible → triggers WC customer note email
+        $this->gk_send_admin_action_email(
+            $order,
+            '📹 Video Shared via WhatsApp — Order #' . $order->get_id(),
+            $msg
+        );
+    }
+
+    /**
+     * Admin triggered: Prasad box has been dispatched.
+     * Adds a customer-visible note (triggers WC customer note email) + sends admin copy.
+     */
+    public function order_action_prasad_dispatched( WC_Order $order ) {
+        $msg = '📦 Your Prasad box has been dispatched and is on its way to you! You will receive it soon. 🙏 — Team Grah Kalyan';
+        $order->add_order_note( $msg, 1 );
+        $this->gk_send_admin_action_email(
+            $order,
+            '📦 Prasad Box Dispatched — Order #' . $order->get_id(),
+            $msg
+        );
+    }
+
+    /**
+     * Admin triggered: Prasad box has been delivered.
+     * Adds a customer-visible note (triggers WC customer note email) + sends admin copy.
+     */
+    public function order_action_prasad_delivered( WC_Order $order ) {
+        $msg = '🎁 Your Prasad box has been delivered. We hope you received it safely and the blessings of the pooja fill your home with peace and prosperity. 🙏 — Team Grah Kalyan';
+        $order->add_order_note( $msg, 1 );
+        $this->gk_send_admin_action_email(
+            $order,
+            '🎁 Prasad Box Delivered — Order #' . $order->get_id(),
+            $msg
+        );
+    }
+
+    /**
+     * Send a confirmation email to the admin after a custom order action is triggered.
+     * The customer email is handled by WooCommerce via the customer-visible note.
+     *
+     * @param WC_Order $order
+     * @param string   $subject
+     * @param string   $note_text
+     */
+    private function gk_send_admin_action_email( WC_Order $order, string $subject, string $note_text ) {
+        $admin_email  = get_option( 'admin_email' ); // Uses WP Settings → General → Administration Email Address
+        $order_id     = $order->get_id();
+        $order_url    = admin_url( 'admin.php?page=wc-orders&action=edit&id=' . $order_id );
+        $customer     = $order->get_formatted_billing_full_name() ?: $order->get_billing_email();
+        $puja         = implode( ', ', array_map( fn( $i ) => $i->get_name(), $order->get_items() ) );
+        $billing_name = $order->get_billing_full_name();
+
+        $body = '
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4f4f4;margin:0;padding:20px;}
+.wrap{background:#fff;max-width:560px;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.1);}
+.hdr{background:linear-gradient(135deg,#6B1313,#8B1A1A);padding:24px 28px;}
+.hdr h2{color:#F4A623;margin:0 0 4px;font-size:1.1em;}
+.hdr p{color:rgba(255,255,255,.7);margin:0;font-size:.85em;}
+.body{padding:24px 28px;}
+.info-row{display:flex;justify-content:space-between;border-bottom:1px solid #F3F4F6;padding:8px 0;font-size:.9em;}
+.info-row:last-child{border-bottom:none;}
+.label{color:#6B7280;}
+.value{font-weight:600;color:#1F2937;}
+.note-box{background:#FFF9F1;border-left:4px solid #F4A623;padding:12px 16px;border-radius:0 6px 6px 0;margin:16px 0;font-size:.9em;color:#3D2020;}
+.btn{display:inline-block;background:#6B1313;color:#fff;padding:11px 22px;border-radius:6px;text-decoration:none;font-weight:600;font-size:.88em;margin-top:16px;}
+.footer{background:#FAFAF8;padding:14px 28px;text-align:center;font-size:.78em;color:#9CA3AF;}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <h2>🕉️ Grah Kalyan — Order Action Triggered</h2>
+    <p>' . esc_html( $subject ) . '</p>
+  </div>
+  <div class="body">
+    <div class="info-row"><span class="label">Order</span><span class="value">#' . esc_html( $order_id ) . '</span></div>
+    <div class="info-row"><span class="label">Puja</span><span class="value">' . esc_html( $puja ) . '</span></div>
+    <div class="info-row"><span class="label">Customer</span><span class="value">' . esc_html( $billing_name ) . '</span></div>
+    <div class="info-row"><span class="label">Customer Email</span><span class="value">' . esc_html( $order->get_billing_email() ) . '</span></div>
+    <div class="note-box"><strong>Note sent to customer:</strong><br>' . esc_html( $note_text ) . '</div>
+    <a href="' . esc_url( $order_url ) . '" class="btn">View Order in Admin</a>
+  </div>
+  <div class="footer">This is an automated notification from Grah Kalyan WooCommerce.</div>
+</div>
+</body></html>';
+
+        $headers = [
+            'Content-Type: text/html; charset=UTF-8',
+            'From: Grah Kalyan <noreply@grahkalyan.com>',
+        ];
+
+        wp_mail( $admin_email, $subject, $body, $headers );
     }
 
     // =========================================================================

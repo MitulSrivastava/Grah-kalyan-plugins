@@ -96,16 +96,41 @@ class GK_Revenue {
             <input type="radio" name="gk_rate_type" value="percent" <?php checked( $rate_type, 'percent' ); ?>>
             Percentage of order total (%)
         </label>
-        <label style="display:block;margin-bottom:12px;">
+        <label style="display:block;margin-bottom:6px;">
             <input type="radio" name="gk_rate_type" value="flat" <?php checked( $rate_type, 'flat' ); ?>>
             Flat amount per ritual (₹)
         </label>
+        <label style="display:block;margin-bottom:12px;">
+            <input type="radio" name="gk_rate_type" value="fixed_pooja" <?php checked( $rate_type, 'fixed_pooja' ); ?>>
+            Fixed Pooja Fee (₹) — One price, all devotees
+        </label>
+        <p style="font-size:11px;color:#666;background:#FFF9F1;border-left:3px solid #F4A623;padding:6px 8px;margin:0 0 10px;border-radius:0 4px 4px 0;<?php echo $rate_type === 'fixed_pooja' ? '' : 'display:none;'; ?>" id="gk-fixed-pooja-hint">
+            🕉️ Pandit does the entire pooja at a single fixed price (e.g. ₹2100) — all names are read, any number of devotees.
+        </p>
         <input type="number" name="gk_rate_value" value="<?php echo esc_attr( $rate_value ); ?>"
                min="0" step="0.01" style="width:100%;"
-               placeholder="<?php echo $rate_type === 'percent' ? 'e.g. 30' : 'e.g. 500'; ?>">
-        <p style="font-size:11px;color:#999;margin-top:6px;">
-            <?php echo $rate_type === 'percent' ? 'Enter 30 for 30%' : 'Enter 500 for ₹500 flat'; ?>
+               placeholder="<?php echo $rate_type === 'percent' ? 'e.g. 30' : ( $rate_type === 'fixed_pooja' ? 'e.g. 2100' : 'e.g. 500' ); ?>">
+        <p style="font-size:11px;color:#999;margin-top:6px;" id="gk-rate-hint">
+            <?php
+            if ( $rate_type === 'percent' )         echo 'Enter 30 for 30%';
+            elseif ( $rate_type === 'fixed_pooja' )  echo 'Pandit receives this fixed amount for the full pooja.';
+            else                                     echo 'Enter 500 for ₹500 flat per ritual';
+            ?>
         </p>
+        <script>
+        (function(){
+            var radios = document.querySelectorAll('input[name="gk_rate_type"]');
+            var hint   = document.getElementById('gk-rate-hint');
+            var fpHint = document.getElementById('gk-fixed-pooja-hint');
+            var input  = document.querySelector('input[name="gk_rate_value"]');
+            function update(val){
+                if(val==='percent'){hint.textContent='Enter 30 for 30%';input.placeholder='e.g. 30';if(fpHint)fpHint.style.display='none';}
+                else if(val==='fixed_pooja'){hint.textContent='Pandit receives this fixed amount for the full pooja.';input.placeholder='e.g. 2100';if(fpHint)fpHint.style.display='block';}
+                else{hint.textContent='Enter 500 for ₹500 flat per ritual';input.placeholder='e.g. 500';if(fpHint)fpHint.style.display='none';}
+            }
+            radios.forEach(function(r){r.addEventListener('change',function(){update(this.value);});});
+        })();
+        </script>
         <?php
     }
 
@@ -163,8 +188,9 @@ class GK_Revenue {
                 <td>
                     <select name="gk_rate_override[<?php echo esc_attr( $pid ); ?>][type]">
                         <option value="">— Use default —</option>
-                        <option value="percent" <?php selected( $ov_type, 'percent' ); ?>>%</option>
-                        <option value="flat"    <?php selected( $ov_type, 'flat' ); ?>>₹ Flat</option>
+                        <option value="percent"     <?php selected( $ov_type, 'percent' ); ?>>%</option>
+                        <option value="flat"         <?php selected( $ov_type, 'flat' ); ?>>₹ Flat per ritual</option>
+                        <option value="fixed_pooja" <?php selected( $ov_type, 'fixed_pooja' ); ?>>₹ Fixed Pooja Fee (all devotees)</option>
                     </select>
                 </td>
                 <td>
@@ -220,7 +246,8 @@ class GK_Revenue {
      */
     public function calculate_earning( float $order_total, array $rate ): float {
         if ( $rate['value'] <= 0 ) return 0.0;
-        if ( $rate['type'] === 'flat' ) {
+        // Both 'flat' (flat per ritual) and 'fixed_pooja' (one price for all devotees) return the value directly.
+        if ( $rate['type'] === 'flat' || $rate['type'] === 'fixed_pooja' ) {
             return round( $rate['value'], 2 );
         }
         return round( $order_total * $rate['value'] / 100, 2 );
@@ -543,6 +570,8 @@ class GK_Revenue {
                     <td style="padding:10px 14px;">
                         <?php if ( $item->rate_type === 'flat' ) : ?>
                             ₹<?php echo number_format( $item->rate_value, 2 ); ?> flat
+                        <?php elseif ( $item->rate_type === 'fixed_pooja' ) : ?>
+                            ₹<?php echo number_format( $item->rate_value, 2 ); ?> fixed pooja fee
                         <?php else : ?>
                             <?php echo number_format( $item->rate_value, 1 ); ?>%
                         <?php endif; ?>
